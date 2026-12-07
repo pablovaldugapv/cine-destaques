@@ -1,0 +1,211 @@
+# 170 approved channels plus the 37 channels selected by the user on 2026-10-28.
+channel:24h dragon ball z
+channel:24h os simpsons
+channel:24h os smurfs
+channel:a fazenda 18 1
+channel:a fazenda 18 2
+channel:a fazenda 18 3
+channel:a fazenda 18 4
+channel:a fazenda 18 5
+channel:a fazenda 18 mosaico
+channel:adult swim
+channel:agro mais
+channel:amazon prime video 01
+channel:amazon prime video 02
+channel:amazon prime video 03
+channel:amazon prime video 04
+channel:animal planet
+channel:arte 1
+channel:axn
+channel:band
+channel:band campinas
+channel:band curitiba
+channel:band mg
+channel:band news
+channel:band para
+channel:band rj
+channel:band rs
+channel:band sergipe
+channel:band sp
+channel:band sports hd
+channel:bis
+channel:bob esponja calca quadrada
+channel:boruto: naruto next generations
+channel:box kids tv
+channel:brasileirao serie a
+channel:canal agro
+channel:canal do boi
+channel:canal educacao
+channel:canal futura
+channel:canal goat (jogo 1)
+channel:canal goat (jogo 2)
+channel:canal gov
+channel:canal rural
+channel:canal uol
+channel:cancao nova
+channel:cartoon network
+channel:caverna do dragao
+channel:chapolin
+channel:chapolin colorado
+channel:cine sky 05
+channel:cinemax
+channel:classique faroeste
+channel:cnn brasil
+channel:cnn brasil money
+channel:cnt
+channel:com brasil
+channel:combate
+channel:cultura fast
+channel:discovery channel
+channel:discovery home & health
+channel:discovery id
+channel:discovery kids
+channel:discovery science
+channel:discovery theater
+channel:discovery turbo
+channel:discovery world
+channel:disney plus 1
+channel:disney plus 2
+channel:disney plus 3
+channel:disney+ 01
+channel:disney+ 02
+channel:dois homens e meio
+channel:dora aventureira
+channel:dumdum
+channel:e!
+channel:espn
+channel:espn 2
+channel:espn 3
+channel:espn 4
+channel:espn 5
+channel:espn 6
+channel:fifa+ portugues
+channel:fish tv
+channel:futura
+channel:ge tv
+channel:globo
+channel:globo bahia
+channel:globo mg
+channel:globo rj
+channel:globo sp
+channel:globonews
+channel:globoplay novelas
+channel:gloob
+channel:gnt
+channel:hbo
+channel:hbo family
+channel:hbo mundi
+channel:hbo plus
+channel:hbo pop
+channel:hbo signature
+channel:hbo xtreme
+channel:hbo2
+channel:hgtv
+channel:history
+channel:history 2
+channel:impd
+channel:jogos de hoje
+channel:jovem pan news
+channel:kpoptv play
+channel:largados e pelados
+channel:lifetime
+channel:masterchef
+channel:max 02
+channel:megapix
+channel:mestres da sobrevivencia
+channel:modo viagem
+channel:moviesphere brazil
+channel:mtv biggest pop
+channel:mtv rocks
+channel:multishow
+channel:music box brazil
+channel:mytime movie network
+channel:nickelodeon icarly
+channel:paramount + 4
+channel:paramount channel
+channel:paramount plus 1
+channel:paramount plus 2
+channel:paramount+ (jogo 1)
+channel:paramount+ (jogo 2)
+channel:paramount+ (jogo 3)
+channel:paramount+ (jogo 6)
+channel:playtv
+channel:pluto tv anime
+channel:premiere 2
+channel:premiere 3
+channel:premiere 4
+channel:premiere 5
+channel:premiere 6
+channel:premiere 7
+channel:premiere 8
+channel:premiere 8 mosaico
+channel:premiere clubes
+channel:prime video 3
+channel:record
+channel:record go
+channel:record news
+channel:record rj
+channel:record sp
+channel:rede brasil
+channel:rede criancas
+channel:rede gospel
+channel:rede tv!
+channel:rede vida
+channel:redetv!
+channel:retro cartoon
+channel:retro music
+channel:rit
+channel:runtime
+channel:runtime acao
+channel:sbt
+channel:sbt ba
+channel:sbt maringa
+channel:sbt mg
+channel:sbt pi
+channel:sbt pr
+channel:sbt rj
+channel:sbt sp
+channel:sesc tv
+channel:smithsonian channel pluto tv
+channel:sony channel
+channel:sony movies
+channel:sony one classics
+channel:space
+channel:sportv
+channel:sportv 2
+channel:sportv 3
+channel:sportv 4
+channel:sportynet
+channel:telecine action
+channel:telecine cult
+channel:telecine fun
+channel:telecine pipoca
+channel:telecine premium
+channel:telecine touch
+channel:terra viva
+channel:tlc
+channel:tnt
+channel:tooncast
+channel:top tv
+channel:trace brazuca
+channel:trace urban
+channel:travel box brazil
+channel:tv aparecida
+channel:tv brasil
+channel:tv camara
+channel:tv cultura
+channel:tv evangelizar
+channel:tv gazeta
+channel:tv justica
+channel:tv novo tempo
+channel:tv pai eterno
+channel:tv ra tim bum
+channel:tv senado
+channel:tve bahia
+channel:tvideonews
+channel:ufc fight pass 01
+channel:ufc fight pass 03
+channel:woohoo
+channel:globo pr
+channel:band pr
+channel:cazetv

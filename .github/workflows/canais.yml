@@ -1,0 +1,27 @@
+name: Canais ao Vivo Verificados
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar e ordenar fontes
+        run: python build_channels.py
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canais-ativos.txt canais-verificados.tsv
+          git diff --cached --quiet || git commit -m "Atualiza canais ao vivo verificados"
+          git push

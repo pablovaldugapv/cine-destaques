@@ -1,0 +1,185 @@
+# Fontes adicionais do Cine (formato canal:/fonte:).
+# Removidas em 2026-11-01: todas usavam endereços com usuário e senha de contas de terceiros.
+# Inclua aqui apenas fontes públicas, sem credenciais no endereço.
+
+# 2026-11-01: as 4 fontes da Globo SP no catálogo estavam fora do ar (domínio sem DNS, servidor sem resposta,
+# lista parada com segmentos 404). Reservas públicas com a programação nacional da Globo (jornal local é de outra praça).
+canal: Globo SP
+categoria: TV Aberta
+logo: https://img.faz-o-eli.online/globosp.png
+fonte: http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8
+nome: Reserva · Globo Bahia (programação nacional)
+
+canal: Globo SP
+categoria: TV Aberta
+logo: https://img.faz-o-eli.online/globosp.png
+fonte: http://138.204.86.4:8080/GLOBO_HD/index.m3u8
+nome: Reserva · Globo HD (outra praça)
+
+canal: Premiere 7
+categoria: Esportes
+fonte: http://45.185.11.126:8000/play/a05k/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: SporTV 2
+categoria: Esportes
+fonte: http://45.185.11.126:8000/play/a05f/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN 2
+categoria: Esportes
+fonte: http://138.204.86.4:8080/ESPN2_HD/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: BAND SPORTS HD
+categoria: Esportes
+fonte: http://170.83.49.66:8083/BANDSPORTSHD/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Amazon Prime Video 02
+categoria: Esportes
+fonte: http://64.31.23.207:80/59471019/60849037/3460180.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Amazon Prime Video 03
+categoria: Esportes
+fonte: http://64.31.23.207:80/59471019/60849037/3460181.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Canal GOAT (Jogo 1)
+categoria: Esportes
+fonte: http://64.31.23.207:80/59471019/60849037/3460243.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Canal GOAT (Jogo 2)
+categoria: Esportes
+fonte: http://64.31.23.207:80/59471019/60849037/3460244.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Globo PR
+categoria: TV Aberta
+fonte: http://governosptx.org:80/3llohwk4g9/kwf099q30o/1169008.m3u8
+qualidade: FHD · 1920x1080
+nome: RPC TV · Curitiba · verificada em 13/11/2026
+
+canal: SporTV
+categoria: Esportes
+fonte: https://manotv.s.gy/Sp1/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: SporTV 2
+categoria: Esportes
+fonte: https://manotv.s.gy/Sp2/index.m3u8
+qualidade: SD · 1024x576
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: SporTV 3
+categoria: Esportes
+fonte: https://manotv.s.gy/Sp3/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN
+categoria: Esportes
+fonte: http://167.249.161.78:80/ESPN_BRASIL/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN
+categoria: Esportes
+fonte: http://45.162.64.114:80/ESPN_BRASIL/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN 3
+categoria: Esportes
+fonte: http://138.204.86.4:8080/ESPN3_HD/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN 4
+categoria: Esportes
+fonte: http://138.204.86.4:8080/ESPN4_HD/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN 4
+categoria: Esportes
+fonte: http://45.162.64.114:80/ESPN_4/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: ESPN 6
+categoria: Esportes
+fonte: http://hls1.sua.tv:80/live/espnextrafhd/s.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere Clubes
+categoria: Esportes
+fonte: https://manotv.s.gy/Pr01/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere Clubes
+categoria: Esportes
+fonte: http://202555.halfa.win:80/streamyou/202555/11.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere 2
+categoria: Esportes
+fonte: https://manotv.s.gy/Pr2/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere 3
+categoria: Esportes
+fonte: https://manotv.s.gy/Pr3/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere 4
+categoria: Esportes
+fonte: https://manotv.s.gy/Pr4/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: Premiere 5
+categoria: Esportes
+fonte: https://manotv.s.gy/Pr5/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: GE TV
+categoria: Esportes
+fonte: https://amg00716-globo-amg00716c1-lg-br-9609.playouts.now.amagi.tv/playlist/amg00716-globo-gefast-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&ads.givn=[NONCE]
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: GE TV
+categoria: Esportes
+fonte: https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: CazéTV
+categoria: Esportes
+fonte: https://amg01391-amg01391c10-tcl-br-9630.playouts.now.amagi.tv/1080p-cc/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
+
+canal: TNT
+categoria: Esportes
+fonte: http://138.204.86.4:8080/TNT_HD/index.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
