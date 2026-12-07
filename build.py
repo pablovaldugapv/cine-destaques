@@ -81,9 +81,21 @@ THEMES = [
     ('=Séries de época e guerra', '/discover/tv', {'with_genres': 10768, 'without_genres': '10763,10764,10766,10767'}),
     ('=Minisséries e histórias fechadas', '/discover/tv', {'with_type': 2, 'without_genres': '10763,10764,10766,10767'}),
 ]
+# Sazonal: abre a lista só na época e some sozinho depois; os aplicativos não precisam de atualização.
+if (today.month, today.day) >= (11, 15) or (today.month, today.day) <= (1, 6):
+    THEMES.insert(0, ('=Filmes de Natal', '/discover/movie', {'with_keywords': 207317}))
+# Universos: um nome pode juntar várias coleções do TMDB.
 SAGAS = [('Velozes & Furiosos', 9485), ('Missão: Impossível', 87359), ('Harry Potter', 1241), ('Vingadores', 86311),
          ('Star Wars', 10), ('O Senhor dos Anéis', 119), ('John Wick', 404609), ('Jurassic Park', 328),
-         ('Piratas do Caribe', 295), ('Transformers', 8650), ('Toy Story', 10194), ('Shrek', 2150)]
+         ('Homem-Aranha', 556, 125574, 531241), ('James Bond 007', 645), ('X-Men, Wolverine e Deadpool', 748, 453993, 448150), ('Batman', 120794, 263),
+         ('Invocação do Mal', 313086), ('Alien', 8091), ('Planeta dos Macacos', 173710), ('Meu Malvado Favorito', 86066),
+         ('Piratas do Caribe', 295), ('Transformers', 8650), ('Toy Story', 10194), ('Shrek', 2150),
+         ('Rocky', 1575), ('O Exterminador do Futuro', 528), ('A Era do Gelo', 8354), ('Pânico', 2602),
+         ('Indiana Jones', 84), ('Matrix', 2344), ('Jogos Vorazes', 131635), ('Crepúsculo', 33514),
+         ('Mad Max', 8945), ('Kung Fu Panda', 77816), ('Hotel Transilvânia', 185103), ('Sonic', 720879)]
+# Os aplicativos mostram as 8 primeiras sagas que o catálogo tem: girar a lista por semana faz todas aparecerem.
+turn = (today.toordinal() // 7 + 1) * 8 % len(SAGAS)
+SAGAS = SAGAS[turn:] + SAGAS[:turn]
 
 
 def entry(kind, item):
@@ -99,8 +111,9 @@ for name, path, query in THEMES:
         opts = {'sort_by': 'popularity.desc', 'include_adult': 'false', 'page': page, 'vote_count.gte': 100}
         opts.update(query)
         themes += [entry(kind, item) for item in get(path, **opts)['results']]
-for name, collection in SAGAS:
+for name, *collections in SAGAS:
     themes.append('@' + name)
-    themes += [entry('f', item) for item in sorted(get(f'/collection/{collection}').get('parts', []), key=lambda p: p.get('release_date') or '9999')]
+    parts = [part for collection in collections for part in get(f'/collection/{collection}').get('parts', [])]
+    themes += [entry('f', item) for item in sorted(parts, key=lambda p: p.get('release_date') or '9999')]
 (output.parent / 'temas.tsv').write_text('\n'.join(themes) + '\n', encoding='utf8')
 print(f'{len(THEMES) + len(SAGAS)} listas em temas.tsv.')
