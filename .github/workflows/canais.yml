@@ -2,7 +2,7 @@ name: Canais ao Vivo Verificados
 
 on:
   schedule:
-    - cron: '0 */4 * * *'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Garantir ffprobe
+        run: command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Verificar e ordenar fontes
         run: python build_channels.py
       - name: Publicar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add canais-ativos.txt canais-verificados.tsv
+          git add canais-ativos.txt canais-verificados.tsv canais-saude.json
           git diff --cached --quiet || git commit -m "Atualiza canais ao vivo verificados"
           git push

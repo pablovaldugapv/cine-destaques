@@ -1,12 +1,14 @@
-"""Valida fontes públicas de canais ao vivo e gera canais-ativos.txt e canais-verificados.tsv."""
+"""Valida fontes publicas de canais ao vivo e gera canais-ativos.txt, canais-verificados.tsv e canais-saude.json."""
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import date, timedelta
 import hashlib
-import os
+import json
 from pathlib import Path
 import re
+import shutil
 import ssl
+import subprocess
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
@@ -16,10 +18,12 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 SAIMO_URL = 'https://canais-saimo.pages.dev/catalogo.txt'
 IPTV_ORG_BR_URL = 'https://iptv-org.github.io/iptv/countries/br.m3u'
+IPTV_ORG_POR_URL = 'https://iptv-org.github.io/iptv/languages/por.m3u'
 FREE_TV_BR_URL = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8'
 DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
-REQUEST_TIMEOUT = 4.0
-MAX_WORKERS = 24
+REQUEST_TIMEOUT = 4.5
+FFPROBE_BIN = shutil.which('ffprobe')
+MAX_WORKERS = 20
 MAX_SOURCES_PER_CHANNEL = 10
 
 ALIASES = {
@@ -35,19 +39,32 @@ ALIASES = {
     'band rj': 'band rj',
     'band news': 'band news',
     'bandnews': 'band news',
+    'band sports': 'band sports hd',
+    'bandsports': 'band sports hd',
     'cnn brasil': 'cnn brasil',
     'globo news': 'globonews',
     'globonews': 'globonews',
     'rede tv': 'redetv!',
     'redetv': 'redetv!',
+    'rede tv!': 'redetv!',
     'jovem pan news': 'jovem pan news',
     'com brasil': 'com brasil',
     'agrobrasil tv': 'agro brasil',
     'canal do boi': 'canal do boi',
     'agro mais': 'agro mais',
+    'agromais': 'agro mais',
     'cancao nova': 'cancao nova',
+    'caze tv': 'cazetv',
+    'cazetv': 'cazetv',
+    'mtv biggest pop br': 'mtv biggest pop',
+    'disney plus 1': 'disney+ 01',
+    'disney plus 2': 'disney+ 02',
+    'paramount plus 1': 'paramount+ (jogo 1)',
+    'paramount plus 2': 'paramount+ (jogo 2)',
+    'tve bahia': 'tve bahia',
 }
 
+FOREIGN_SKIP_RE = re.compile(r'\((?:portugal|angola|mozambique|mocambique|cabo verde|cape verde)\)|\b(?:portugal|angola)\b|^pt[:\s|-]|\[pt\]', re.I)
 SSL_CTX = ssl.create_default_context()
 
 
@@ -184,23 +201,37 @@ def parse_saimo_format(text: str, origin: str, selected: dict[str, str], candida
     flush_source()
 
 
-def resolve_selected_key(raw_name: str, selected: dict[str, str]) -> str | None:
-    norm = normalize(raw_name)
+def resolve_selected_key(raw_name: str, selected: dict[str, str], compact_selected: dict[str, str]) -> str | None:
+    if FOREIGN_SKIP_RE.search(raw_name or ''):
+        return None
+    cleaned = re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', str(raw_name or ''))
+    norm = normalize(cleaned)
     if not norm:
         return None
     direct = 'channel:' + norm
     if direct in selected:
         return direct
-    stripped = re.sub(r'\s+(?:fhd|uhd|hd|sd|4k|br|1080p|720p)$', '', norm).strip()
-    if stripped and ('channel:' + stripped) in selected:
-        return 'channel:' + stripped
-    mapped = ALIASES.get(stripped or norm)
-    if mapped and ('channel:' + mapped) in selected:
-        return 'channel:' + mapped
+    variants = [norm]
+    stripped = norm
+    for _ in range(3):
+        next_s = re.sub(r'\s+(?:fhd|uhd|hd|sd|4k|br|brazil|brasil|latin america brazil|latin america|1080p|720p|576p|480p|24h)$', '', stripped).strip()
+        if not next_s or next_s == stripped:
+            break
+        stripped = next_s
+        variants.append(stripped)
+    for v in variants:
+        if ('channel:' + v) in selected:
+            return 'channel:' + v
+        mapped = ALIASES.get(v)
+        if mapped and ('channel:' + mapped) in selected:
+            return 'channel:' + mapped
+        comp = re.sub(r'[^a-z0-9]+', '', v)
+        if comp in compact_selected:
+            return compact_selected[comp]
     return None
 
 
-def parse_m3u_format(text: str, origin: str, selected: dict[str, str], candidates: dict[str, list[dict]], channel_meta: dict[str, dict]):
+def parse_m3u_format(text: str, origin: str, selected: dict[str, str], compact_selected: dict[str, str], candidates: dict[str, list[dict]], channel_meta: dict[str, dict]):
     pending_title = ''
     pending_group = 'Canais'
     pending_logo = ''
@@ -231,7 +262,7 @@ def parse_m3u_format(text: str, origin: str, selected: dict[str, str], candidate
                 pending_ua = opt.split('=', 1)[1].strip()
         elif not line.startswith('#'):
             if pending_title and valid_stream_url(line):
-                ck = resolve_selected_key(pending_title, selected)
+                ck = resolve_selected_key(pending_title, selected, compact_selected)
                 if ck:
                     meta = channel_meta.setdefault(ck, {'title': pending_title, 'group': pending_group, 'logo': pending_logo})
                     if not meta['logo'] and pending_logo:
@@ -242,7 +273,7 @@ def parse_m3u_format(text: str, origin: str, selected: dict[str, str], candidate
                         'group': meta['group'] or 'Canais',
                         'logo': meta['logo'],
                         'url': clean_field(line),
-                        'qualidade': 'HD' if 'hd' in pending_title.lower() else '',
+                        'qualidade': 'HD' if 'hd' in pending_title.lower() or '1080' in pending_title or '720' in pending_title else '',
                         'nome': f'{origin}',
                         'referer': pending_ref,
                         'agente': clean_field(pending_ua),
@@ -273,7 +304,50 @@ def is_html_payload(ctype: str, data: bytes) -> bool:
     if 'text/html' in ctype:
         return True
     head = data[:256].lstrip().lower()
-    return head.startswith(b'<!doctype') or head.startswith(b'<html') or head.startswith(b'<?xml') and b'<error' in head
+    return head.startswith(b'<!doctype') or head.startswith(b'<html') or (head.startswith(b'<?xml') and b'<error' in head)
+
+
+def is_valid_media_bytes(data: bytes) -> bool:
+    if not data or len(data) < 188:
+        return False
+    if data[0] == 0x47 and (len(data) <= 188 or data[188] == 0x47):
+        return True
+    head64 = data[:64]
+    if any(tag in head64 for tag in (b'ftyp', b'moov', b'moof', b'styp', b'sidx')):
+        return True
+    if data.startswith(b'ID3') or (data[0] == 0xFF and (data[1] & 0xF6) == 0xF0):
+        return True
+    if data.startswith(b'\x1a\x45\xdf\xa3'):
+        return True
+    return False
+
+
+def probe_streams_with_ffprobe(payload: bytes) -> tuple[bool, int]:
+    """Retorna (valido, height). Quando ffprobe nao consegue inspecionar chunk, retorna (True, 0)."""
+    if not FFPROBE_BIN or not payload:
+        return True, 0
+    try:
+        proc = subprocess.run(
+            [FFPROBE_BIN, '-v', 'quiet', '-print_format', 'json', '-show_streams', '-i', 'pipe:0'],
+            input=payload,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=5,
+        )
+        if proc.returncode != 0 or not proc.stdout:
+            return False, 0
+        info = json.loads(proc.stdout.decode('utf-8', errors='ignore') or '{}')
+        streams = info.get('streams') or []
+        if not streams:
+            return False, 0
+        has_video = any(s.get('codec_type') == 'video' for s in streams)
+        has_audio = any(s.get('codec_type') == 'audio' for s in streams)
+        if not (has_video and has_audio):
+            return False, 0
+        heights = [int(s.get('height') or 0) for s in streams if s.get('codec_type') == 'video']
+        return True, max(heights) if heights else 0
+    except Exception:
+        return True, 0
 
 
 def parse_hls_variant(playlist_text: str, base_url: str) -> tuple[str | None, int]:
@@ -291,31 +365,34 @@ def parse_hls_variant(playlist_text: str, base_url: str) -> tuple[str | None, in
     return best_url, max(best_height, 0)
 
 
-def first_hls_segment(playlist_text: str, base_url: str) -> str | None:
-    if 'error.txt' in playlist_text.lower():
-        return None
+def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None, list[str]]:
+    init_url = None
+    segments: list[str] = []
     for raw in playlist_text.splitlines():
         line = raw.strip()
         if not line:
             continue
         if line.startswith('#EXT-X-MAP:'):
             m = re.search(r'URI="([^"]+)"', line)
-            if m:
-                return urljoin(base_url, m.group(1))
-        if not line.startswith('#'):
-            return urljoin(base_url, line)
-    return None
+            if m and not init_url:
+                init_url = urljoin(base_url, m.group(1))
+        elif not line.startswith('#'):
+            segments.append(urljoin(base_url, line))
+    return init_url, segments
 
 
-def verify_source(src: dict) -> dict | None:
+def verify_source(src: dict) -> dict:
+    """Retorna resultado com status: 'ok', 'geo' (bloqueio/timeout recuperavel) ou 'dead'."""
     url = src['url']
     referer = src['referer']
     ua = src['agente']
     t0 = time.monotonic()
     try:
         code, ctype, data = http_get_bytes(url, referer, ua, 524288)
+        if code in (403, 451):
+            return {'status': 'geo', 'src': src}
         if code not in (200, 206) or not data or is_html_payload(ctype, data):
-            return None
+            return {'status': 'dead', 'src': src}
         measured_height = infer_height(src.get('nome', '') + ' ' + src.get('qualidade', ''))
         text = data.decode('utf-8', errors='ignore') if b'#EXTM3U' in data[:512] else ''
         if text:
@@ -324,40 +401,98 @@ def verify_source(src: dict) -> dict | None:
             if '#EXT-X-STREAM-INF:' in text:
                 var_url, var_h = parse_hls_variant(text, url)
                 if not var_url:
-                    return None
+                    return {'status': 'dead', 'src': src}
                 measured_height = max(measured_height, var_h)
                 code2, ctype2, data2 = http_get_bytes(var_url, referer, ua, 524288)
+                if code2 in (403, 451):
+                    return {'status': 'geo', 'src': src}
                 if code2 not in (200, 206) or not data2 or is_html_payload(ctype2, data2):
-                    return None
+                    return {'status': 'dead', 'src': src}
                 media_url = var_url
                 media_text = data2.decode('utf-8', errors='ignore')
                 if '#EXTM3U' not in media_text[:512]:
-                    return None
-            seg_url = first_hls_segment(media_text, media_url)
-            if not seg_url or not valid_http_url(seg_url):
-                return None
-            sc, sctype, sdata = http_get_bytes(seg_url, referer, ua, 32768, {'Range': 'bytes=0-65535'})
+                    return {'status': 'dead', 'src': src}
+
+            init_url, segments = extract_hls_segments(media_text, media_url)
+            if not segments:
+                return {'status': 'dead', 'src': src}
+            if '#EXT-X-ENDLIST' in media_text and len(segments) <= 1:
+                return {'status': 'dead', 'src': src}
+
+            seg1 = segments[0]
+            if not valid_http_url(seg1):
+                return {'status': 'dead', 'src': src}
+            sc, sctype, sdata = http_get_bytes(seg1, referer, ua, 262144, {'Range': 'bytes=0-262143'})
+            if sc in (403, 451):
+                return {'status': 'geo', 'src': src}
             if sc not in (200, 206) or len(sdata) < 512 or is_html_payload(sctype, sdata):
-                return None
-        elif len(data) < 2048:
-            return None
+                return {'status': 'dead', 'src': src}
+
+            init_bytes = b''
+            if init_url and valid_http_url(init_url):
+                try:
+                    ic, _, idata = http_get_bytes(init_url, referer, ua, 65536)
+                    if ic in (200, 206) and idata:
+                        init_bytes = idata
+                except Exception:
+                    pass
+
+            probe_payload = init_bytes + sdata
+            if not is_valid_media_bytes(probe_payload):
+                return {'status': 'dead', 'src': src}
+            probe_ok, ff_height = probe_streams_with_ffprobe(probe_payload)
+            if not probe_ok:
+                return {'status': 'dead', 'src': src}
+            if ff_height > 0:
+                measured_height = max(measured_height, ff_height)
+
+            if len(segments) > 1 and segments[-1] != seg1 and valid_http_url(segments[-1]):
+                sc_last, _, sdata_last = http_get_bytes(segments[-1], referer, ua, 8192, {'Range': 'bytes=0-8191'})
+                if sc_last not in (200, 206) or len(sdata_last) < 512 or not is_valid_media_bytes(init_bytes + sdata_last):
+                    return {'status': 'dead', 'src': src}
+        elif len(data) < 2048 or not is_valid_media_bytes(data):
+            return {'status': 'dead', 'src': src}
+        else:
+            probe_ok, ff_height = probe_streams_with_ffprobe(data)
+            if not probe_ok:
+                return {'status': 'dead', 'src': src}
+            if ff_height > 0:
+                measured_height = max(measured_height, ff_height)
+
         latency_ms = int((time.monotonic() - t0) * 1000)
         host = (urlparse(url).hostname or '').lower()
-        return {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host}
-    except (HTTPError, URLError, TimeoutError, ssl.SSLError, ValueError, OSError):
-        return None
+        return {'status': 'ok', 'src': {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host}}
+    except HTTPError as exc:
+        if getattr(exc, 'code', 0) in (403, 451):
+            return {'status': 'geo', 'src': src}
+        return {'status': 'dead', 'src': src}
+    except (TimeoutError, URLError, ssl.SSLError, OSError):
+        return {'status': 'geo', 'src': src}
+    except ValueError:
+        return {'status': 'dead', 'src': src}
 
 
-def round_robin_by_host(items: list[dict], limit: int) -> list[dict]:
+def uptime_score(rec: dict | None) -> float:
+    if not rec:
+        return 0.5
+    ok = int(rec.get('ok', 0))
+    fail = int(rec.get('fail', 0))
+    return (ok + 1.0) / (ok + fail + 2.0)
+
+
+def round_robin_by_host(items: list[dict], health: dict[str, dict], limit: int) -> list[dict]:
     by_host: dict[str, list[dict]] = defaultdict(list)
     for it in items:
+        it['uptime'] = uptime_score(health.get(source_hash(it)))
         by_host[it['host']].append(it)
+
+    def sort_key(s: dict):
+        stable = s['uptime'] >= 0.70
+        return (not stable, -round(s['uptime'], 2), s['height'] < 1080, -s['height'], s['latency_ms'], s['url'])
+
     for host in by_host:
-        by_host[host].sort(key=lambda s: (s['height'] < 1080, -s['height'], s['latency_ms'], s['url']))
-    hosts_sorted = sorted(
-        by_host.keys(),
-        key=lambda h: (by_host[h][0]['height'] < 1080, -by_host[h][0]['height'], by_host[h][0]['latency_ms'], h),
-    )
+        by_host[host].sort(key=sort_key)
+    hosts_sorted = sorted(by_host.keys(), key=lambda h: sort_key(by_host[h][0]))
     out = []
     idx = 0
     while len(out) < limit:
@@ -379,25 +514,43 @@ def source_hash(src: dict) -> str:
     return hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
 
+def load_health() -> dict[str, dict]:
+    path = ROOT / 'canais-saude.json'
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def main() -> None:
     selected_lines = (ROOT / 'selected-public-channels.txt').read_text(encoding='utf-8').splitlines()
     selected: dict[str, str] = {}
+    compact_selected: dict[str, str] = {}
     for ln in selected_lines:
         s = ln.strip()
         if s.startswith('channel:') and len(s) > 8:
-            selected[s] = s[8:]
+            name = s[8:]
+            selected[s] = name
+            comp = re.sub(r'[^a-z0-9]+', '', name)
+            if comp and comp not in compact_selected:
+                compact_selected[comp] = s
 
     candidates: dict[str, list[dict]] = defaultdict(list)
     channel_meta: dict[str, dict] = {}
+    health = load_health()
 
     extra_path = ROOT / 'extra-channel-sources.txt'
     if extra_path.is_file():
         parse_saimo_format(extra_path.read_text(encoding='utf-8'), 'extra', selected, candidates, channel_meta)
 
     for label, fetcher, parser in [
-        ('saimo', lambda: fetch_text(SAIMO_URL, 12.0), parse_saimo_format),
-        ('iptv-org', lambda: fetch_text(IPTV_ORG_BR_URL, 12.0), parse_m3u_format),
-        ('free-tv', lambda: fetch_text(FREE_TV_BR_URL, 12.0), parse_m3u_format),
+        ('saimo', lambda: fetch_text(SAIMO_URL, 12.0), lambda body, org, sel, cand, meta: parse_saimo_format(body, org, sel, cand, meta)),
+        ('iptv-org-br', lambda: fetch_text(IPTV_ORG_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('iptv-org-por', lambda: fetch_text(IPTV_ORG_POR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('free-tv', lambda: fetch_text(FREE_TV_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
     ]:
         try:
             body = fetcher()
@@ -419,21 +572,42 @@ def main() -> None:
                 extra_fallbacks[ck].append(src)
 
     verified_by_channel: dict[str, list[dict]] = defaultdict(list)
+    geo_candidates: dict[str, list[dict]] = defaultdict(list)
+    today_obj = date.today()
+    today_str = today_obj.isoformat()
+    recent_cutoff = (today_obj - timedelta(days=3)).isoformat()
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = [pool.submit(verify_source, src) for src in unique_candidates]
         for fut in as_completed(futures):
-            res = fut.result()
-            if res is not None:
-                verified_by_channel[res['channel_key']].append(res)
+            out = fut.result()
+            src = out['src']
+            sh = source_hash(src)
+            rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
+            if rec['ok'] + rec['fail'] >= 60:
+                rec['ok'] = int(rec['ok'] * 0.8)
+                rec['fail'] = int(rec['fail'] * 0.8)
+            if out['status'] == 'ok':
+                rec['ok'] += 1
+                rec['last_ok'] = today_str
+                verified_by_channel[src['channel_key']].append(src)
+            elif out['status'] == 'geo':
+                rec['fail'] += 1
+                if rec.get('last_ok', '') >= recent_cutoff or src['origin'] in ('extra', 'saimo'):
+                    geo_candidates[src['channel_key']].append(src)
+            else:
+                rec['fail'] += 1
 
     approved_channels = len(verified_by_channel)
     if approved_channels < 20:
         raise SystemExit(f'Poucos canais aprovados ({approved_channels}); abortando para preservar arquivos atuais.')
 
-    today_str = date.today().isoformat()
+    active_hashes = {source_hash(s) for s in unique_candidates}
+    pruned_health = {k: v for k, v in health.items() if k in active_hashes or v.get('last_ok', '') >= recent_cutoff}
+
     active_lines = [
         f'# CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS ({today_str})',
-        f'# {approved_channels} canais aprovados de {len(unique_candidates)} candidatas testadas.',
+        f'# {approved_channels} canais verificados (video+audio) de {len(unique_candidates)} candidatas.',
         '',
     ]
     tsv_lines = [
@@ -444,7 +618,7 @@ def main() -> None:
     total_approved_sources = 0
     for ck in sorted(channel_meta):
         meta = channel_meta[ck]
-        verified = round_robin_by_host(verified_by_channel.get(ck, []), MAX_SOURCES_PER_CHANNEL)
+        verified = round_robin_by_host(verified_by_channel.get(ck, []), pruned_health, MAX_SOURCES_PER_CHANNEL)
         if verified:
             total_approved_sources += len(verified)
             chosen = verified
@@ -452,6 +626,9 @@ def main() -> None:
                 tsv_lines.append(f'{ck}\t{source_hash(src)}')
         elif extra_fallbacks.get(ck):
             chosen = extra_fallbacks[ck]
+        elif geo_candidates.get(ck):
+            geo_sorted = sorted(geo_candidates[ck], key=lambda s: -uptime_score(pruned_health.get(source_hash(s))))
+            chosen = geo_sorted[:2]
         else:
             continue
 
@@ -468,7 +645,8 @@ def main() -> None:
             if src.get('nome'):
                 active_lines.append(f"nome: {clean_field(src['nome'])}")
             elif src.get('latency_ms'):
-                active_lines.append(f"nome: Verificada ({src['latency_ms']} ms)")
+                pct = int(round(src.get('uptime', 0.5) * 100))
+                active_lines.append(f"nome: Verificada ({pct}% · {src['latency_ms']} ms)")
             if src.get('referer'):
                 active_lines.append(f"referer: {src['referer']}")
             if src.get('agente'):
@@ -477,7 +655,8 @@ def main() -> None:
 
     (ROOT / 'canais-ativos.txt').write_text('\n'.join(active_lines).rstrip() + '\n', encoding='utf-8')
     (ROOT / 'canais-verificados.tsv').write_text('\n'.join(tsv_lines) + '\n', encoding='utf-8')
-    print(f'canais_aprovados={approved_channels} fontes_aprovadas={total_approved_sources} total_testadas={len(unique_candidates)}')
+    (ROOT / 'canais-saude.json').write_text(json.dumps(pruned_health, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'canais_aprovados={approved_channels} fontes_aprovadas={total_approved_sources} geo_fallbacks={sum(1 for ck in channel_meta if not verified_by_channel.get(ck) and geo_candidates.get(ck))} total_testadas={len(unique_candidates)}')
 
 
 if __name__ == '__main__':
