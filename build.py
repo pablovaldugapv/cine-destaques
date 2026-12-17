@@ -46,6 +46,32 @@ lines += [f'{kind}\t{tmdb}\t{rating:.1f}\t{year}\t{clean(title)}\t{clean(origina
 output.write_text('\n'.join(lines) + '\n', encoding='utf8')
 print(f'{len(rows)} títulos em {output.name}.')
 
+half_year = (today - timedelta(days=180)).isoformat()
+recent_rows = {}
+for page in range(1, 6):
+    for movie in get('/discover/movie', sort_by='primary_release_date.desc', include_adult='false', page=page,
+                     **{'vote_count.gte': 20, 'primary_release_date.gte': half_year, 'primary_release_date.lte': today.isoformat()})['results']:
+        full_date = (movie.get('release_date') or '')[:10]
+        rating = max(float(movie.get('vote_average') or 0), 0.1)
+        key = ('f', movie['id'])
+        if key not in recent_rows:
+            recent_rows[key] = ('f', movie['id'], rating, full_date[:4], movie.get('title'), movie.get('original_title'), full_date)
+    for show in get('/discover/tv', sort_by='first_air_date.desc', page=page, without_genres='10763,10764,10766,10767',
+                    **{'vote_count.gte': 15, 'first_air_date.gte': half_year, 'first_air_date.lte': today.isoformat()})['results']:
+        full_date = (show.get('first_air_date') or '')[:10]
+        rating = max(float(show.get('vote_average') or 0), 0.1)
+        key = ('s', show['id'])
+        if key not in recent_rows:
+            recent_rows[key] = ('s', show['id'], rating, full_date[:4], show.get('name'), show.get('original_name'), full_date)
+
+sorted_recent = sorted(recent_rows.values(), key=lambda row: (row[6], row[2]), reverse=True)
+recent_lines = ['# Lançamentos mais recentes no TMDB, gerado em ' + today.isoformat(),
+                '# tipo\tid\tnota\tano\ttítulo\ttítulo original']
+recent_lines += [f'{kind}\t{tmdb}\t{rating:.1f}\t{year}\t{clean(title)}\t{clean(original)}'
+                 for kind, tmdb, rating, year, title, original, _ in sorted_recent]
+(output.parent / 'novos.tsv').write_text('\n'.join(recent_lines) + '\n', encoding='utf8')
+print(f'{len(sorted_recent)} títulos em novos.tsv.')
+
 # temas.tsv: fileiras temáticas ("=") e sagas em ordem de lançamento ("@"), as mesmas do Cine Android (Themes.java).
 THEMES = [
     ('=Super-heróis em ação', '/discover/movie', {'with_keywords': 9715}),
