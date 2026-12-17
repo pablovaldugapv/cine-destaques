@@ -365,9 +365,10 @@ def parse_hls_variant(playlist_text: str, base_url: str) -> tuple[str | None, in
     return best_url, max(best_height, 0)
 
 
-def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None, list[str]]:
+def extract_hls_segments_with_durations(playlist_text: str, base_url: str) -> tuple[str | None, list[tuple[str, float]]]:
     init_url = None
-    segments: list[str] = []
+    segments: list[tuple[str, float]] = []
+    last_dur = 0.0
     for raw in playlist_text.splitlines():
         line = raw.strip()
         if not line:
@@ -376,17 +377,29 @@ def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None,
             m = re.search(r'URI="([^"]+)"', line)
             if m and not init_url:
                 init_url = urljoin(base_url, m.group(1))
+        elif line.startswith('#EXTINF:'):
+            m = re.match(r'#EXTINF:([0-9]+(?:\.[0-9]+)?)', line)
+            if m:
+                last_dur = float(m.group(1))
         elif not line.startswith('#'):
-            segments.append(urljoin(base_url, line))
+            segments.append((urljoin(base_url, line), last_dur or 4.0))
+            last_dur = 0.0
     return init_url, segments
 
 
+def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None, list[str]]:
+    init_url, items = extract_hls_segments_with_durations(playlist_text, base_url)
+    return init_url, [u for u, _ in items]
+
+
 def verify_source(src: dict) -> dict:
-    """Retorna resultado com status: 'ok', 'geo' (bloqueio/timeout recuperavel) ou 'dead'."""
+    """Retorna resultado com status: 'ok', 'slow', 'geo' (bloqueio/timeout recuperavel) ou 'dead'."""
     url = src['url']
     referer = src['referer']
     ua = src['agente']
     t0 = time.monotonic()
+    mbps = 0.0
+    speed_ratio = 0.0
     try:
         code, ctype, data = http_get_bytes(url, referer, ua, 524288)
         if code in (403, 451):
@@ -413,16 +426,18 @@ def verify_source(src: dict) -> dict:
                 if '#EXTM3U' not in media_text[:512]:
                     return {'status': 'dead', 'src': src}
 
-            init_url, segments = extract_hls_segments(media_text, media_url)
-            if not segments:
+            init_url, seg_items = extract_hls_segments_with_durations(media_text, media_url)
+            if not seg_items:
                 return {'status': 'dead', 'src': src}
-            if '#EXT-X-ENDLIST' in media_text and len(segments) <= 1:
+            if '#EXT-X-ENDLIST' in media_text and len(seg_items) <= 1:
                 return {'status': 'dead', 'src': src}
 
-            seg1 = segments[0]
+            seg1, dur1 = seg_items[0]
             if not valid_http_url(seg1):
                 return {'status': 'dead', 'src': src}
+            t_seg1 = time.monotonic()
             sc, sctype, sdata = http_get_bytes(seg1, referer, ua, 262144, {'Range': 'bytes=0-262143'})
+            dl_seg1 = max(time.monotonic() - t_seg1, 0.01)
             if sc in (403, 451):
                 return {'status': 'geo', 'src': src}
             if sc not in (200, 206) or len(sdata) < 512 or is_html_payload(sctype, sdata):
@@ -446,10 +461,39 @@ def verify_source(src: dict) -> dict:
             if ff_height > 0:
                 measured_height = max(measured_height, ff_height)
 
-            if len(segments) > 1 and segments[-1] != seg1 and valid_http_url(segments[-1]):
-                sc_last, _, sdata_last = http_get_bytes(segments[-1], referer, ua, 8192, {'Range': 'bytes=0-8191'})
+            bench_url, bench_dur = seg_items[-1]
+            if len(seg_items) > 1 and bench_url != seg1 and valid_http_url(bench_url):
+                t_dl = time.monotonic()
+                sc_last, _, sdata_last = http_get_bytes(bench_url, referer, ua, 2_621_440)
+                dl_sec = max(time.monotonic() - t_dl, 0.01)
                 if sc_last not in (200, 206) or len(sdata_last) < 512 or not is_valid_media_bytes(init_bytes + sdata_last):
                     return {'status': 'dead', 'src': src}
+                mbps = (len(sdata_last) * 8 / 1_000_000) / dl_sec
+                speed_ratio = (bench_dur / dl_sec) if bench_dur > 0 else 0.0
+            else:
+                t_dl = time.monotonic()
+                sc_full, _, sdata_full = http_get_bytes(seg1, referer, ua, 2_621_440)
+                dl_sec = max(time.monotonic() - t_dl, 0.01)
+                if sc_full in (200, 206) and len(sdata_full) >= 512:
+                    mbps = (len(sdata_full) * 8 / 1_000_000) / dl_sec
+                    speed_ratio = (dur1 / dl_sec) if dur1 > 0 else 0.0
+                else:
+                    mbps = (len(sdata) * 8 / 1_000_000) / dl_seg1
+                    speed_ratio = (dur1 / dl_seg1) if dur1 > 0 else 0.0
+
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            host = (urlparse(url).hostname or '').lower()
+            enriched = {
+                **src,
+                'latency_ms': latency_ms,
+                'height': measured_height,
+                'host': host,
+                'mbps': round(mbps, 2),
+                'speed_ratio': round(speed_ratio, 2),
+            }
+            if bench_dur > 0 and speed_ratio < 0.85:
+                return {'status': 'slow', 'src': enriched}
+            return {'status': 'ok', 'src': enriched}
         elif len(data) < 2048 or not is_valid_media_bytes(data):
             return {'status': 'dead', 'src': src}
         else:
@@ -458,10 +502,19 @@ def verify_source(src: dict) -> dict:
                 return {'status': 'dead', 'src': src}
             if ff_height > 0:
                 measured_height = max(measured_height, ff_height)
+            t_raw = time.monotonic()
+            try:
+                rc, _, rdata = http_get_bytes(url, referer, ua, 1_048_576)
+                dl_raw = max(time.monotonic() - t_raw, 0.01)
+                if rc in (200, 206) and len(rdata) >= 2048:
+                    mbps = (len(rdata) * 8 / 1_000_000) / dl_raw
+            except Exception:
+                dl_raw = max(time.monotonic() - t0, 0.01)
+                mbps = (len(data) * 8 / 1_000_000) / dl_raw
 
         latency_ms = int((time.monotonic() - t0) * 1000)
         host = (urlparse(url).hostname or '').lower()
-        return {'status': 'ok', 'src': {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host}}
+        return {'status': 'ok', 'src': {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host, 'mbps': round(mbps, 2), 'speed_ratio': round(speed_ratio, 2)}}
     except HTTPError as exc:
         if getattr(exc, 'code', 0) in (403, 451):
             return {'status': 'geo', 'src': src}
@@ -487,8 +540,21 @@ def round_robin_by_host(items: list[dict], health: dict[str, dict], limit: int) 
         by_host[it['host']].append(it)
 
     def sort_key(s: dict):
-        stable = s['uptime'] >= 0.70
-        return (not stable, -round(s['uptime'], 2), s['height'] < 1080, -s['height'], s['latency_ms'], s['url'])
+        speed_ok = (s.get('speed_ratio', 0) >= 1.8) or (s.get('speed_ratio', 0) == 0 and s.get('mbps', 0) >= 3.0)
+        stable = s['uptime'] >= 0.65
+        fast_pl = s['latency_ms'] < 2500
+        return (
+            not speed_ok,
+            not stable,
+            not fast_pl,
+            -round(s['uptime'], 2),
+            s['height'] < 1080,
+            -s['height'],
+            -round(s.get('speed_ratio', 0), 1),
+            -round(s.get('mbps', 0), 1),
+            s['latency_ms'],
+            s['url'],
+        )
 
     for host in by_host:
         by_host[host].sort(key=sort_key)
@@ -572,6 +638,7 @@ def main() -> None:
                 extra_fallbacks[ck].append(src)
 
     verified_by_channel: dict[str, list[dict]] = defaultdict(list)
+    slow_candidates: dict[str, list[dict]] = defaultdict(list)
     geo_candidates: dict[str, list[dict]] = defaultdict(list)
     today_obj = date.today()
     today_str = today_obj.isoformat()
@@ -591,6 +658,9 @@ def main() -> None:
                 rec['ok'] += 1
                 rec['last_ok'] = today_str
                 verified_by_channel[src['channel_key']].append(src)
+            elif out['status'] == 'slow':
+                rec['fail'] += 1
+                slow_candidates[src['channel_key']].append(src)
             elif out['status'] == 'geo':
                 rec['fail'] += 1
                 if rec.get('last_ok', '') >= recent_cutoff or src['origin'] in ('extra', 'saimo'):
@@ -626,6 +696,8 @@ def main() -> None:
                 tsv_lines.append(f'{ck}\t{source_hash(src)}')
         elif extra_fallbacks.get(ck):
             chosen = extra_fallbacks[ck]
+        elif slow_candidates.get(ck):
+            chosen = sorted(slow_candidates[ck], key=lambda s: (-s.get('speed_ratio', 0), -s.get('mbps', 0)))[:2]
         elif geo_candidates.get(ck):
             geo_sorted = sorted(geo_candidates[ck], key=lambda s: -uptime_score(pruned_health.get(source_hash(s))))
             chosen = geo_sorted[:2]
@@ -646,7 +718,10 @@ def main() -> None:
                 active_lines.append(f"nome: {clean_field(src['nome'])}")
             elif src.get('latency_ms'):
                 pct = int(round(src.get('uptime', 0.5) * 100))
-                active_lines.append(f"nome: Verificada ({pct}% · {src['latency_ms']} ms)")
+                if src.get('mbps'):
+                    active_lines.append(f"nome: Verificada ({pct}% · {src['mbps']:.1f} Mbps)")
+                else:
+                    active_lines.append(f"nome: Verificada ({pct}% · {src['latency_ms']} ms)")
             if src.get('referer'):
                 active_lines.append(f"referer: {src['referer']}")
             if src.get('agente'):
