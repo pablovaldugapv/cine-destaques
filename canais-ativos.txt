@@ -1,68 +1,68 @@
 # CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS (2026-12-18)
-# 124 canais verificados (video+audio) de 586 candidatas.
+# 102 canais verificados (video+audio) de 586 candidatas.
 
 canal: 24H Dragon Ball Z
 categoria: 24 Horas
 logo: https://img.faz-o-eli.online/24h.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/b38bdd631422d85e532db0aafe4487a2/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/09d5adab15d584d24b097029ae96661a/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 7.5 Mbps)
+nome: Verificada (67% · 6.5 Mbps)
 
 canal: 24H Os Simpsons
 categoria: 24 Horas
 logo: https://img.faz-o-eli.online/24h.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d6dd6c97667f772173d05786b0804422/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/0462a55c627cbf6c3f4bdb9f5ca80f04/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 11.6 Mbps)
+nome: Verificada (67% · 8.9 Mbps)
 
 canal: A Fazenda 18 1
 categoria: PPV
 logo: https://img.faz-o-eli.online/afazenda2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/f64e5724540bddfbb4dcc9fd0b1caad2/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/9b1fc2d03e5a76eb1f7b02c0e3ef76c5/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 12.1 Mbps)
+nome: Verificada (67% · 14.1 Mbps)
 
 canal: A Fazenda 18 2
 categoria: PPV
 logo: https://img.faz-o-eli.online/afazenda2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/7f5f240d52f8facb6d10c18d71658bd3/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/c24e025e18d728f0b39c9f1573741e02/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (50% · 12.1 Mbps)
+nome: Verificada (67% · 9.6 Mbps)
 
 canal: A Fazenda 18 3
 categoria: PPV
 logo: https://img.faz-o-eli.online/afazenda2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/09e25d5809baa8bdfea758248780e3ee/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d1a3615a5edbf3e371a4b9a98a658d60/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (50% · 12.6 Mbps)
+nome: Verificada (67% · 10.2 Mbps)
 
 canal: A Fazenda 18 4
 categoria: PPV
 logo: https://img.faz-o-eli.online/afazenda2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/8cac742ab9a11a5d5217f058248e5dd6/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/7bb7bc351eb5f6df787064fc1f91fc83/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 11.5 Mbps)
+nome: Verificada (67% · 10.4 Mbps)
 
 canal: A Fazenda 18 5
 categoria: PPV
 logo: https://img.faz-o-eli.online/afazenda2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/66ef60231df850c4f06a6f3222797a8b/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/201f9350d71703d1e02a821245a58b2e/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 12.4 Mbps)
+nome: Verificada (67% · 10.1 Mbps)
 
 canal: Adult Swim
 categoria: Variedades
 logo: https://img.faz-o-eli.online/adultswim.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/a8987a61dc14647073b322468ae7d703/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/87618c9969913b5fa4c32dcc6e4bbb6b/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (75% · 7.7 Mbps)
+nome: Verificada (67% · 11.1 Mbps)
 
 canal: Amazon Prime Video 01
 categoria: Esportes
 logo: https://pub.itheone.org/epg-logos/2026-10-20-v2/amazon-prime-video.png
 fonte: https://live.lixe.net/hls/g3/Amazon%20Prime%20Video%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (60% · 48.2 Mbps)
+nome: Verificada (62% · 46.6 Mbps)
 
 canal: Amazon Prime Video 02
 categoria: Esportes
@@ -81,16 +81,16 @@ nome: Alternativa esportiva · teste 31/10/2026
 canal: Animal Planet
 categoria: Documentários
 logo: https://img.faz-o-eli.online/animalplanet.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/a16fd4e61f82187f25fee3f8382185f7/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/9ef133f7d2be22e22967a43b70f4a984/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (50% · 12.2 Mbps)
+nome: Verificada (67% · 9.7 Mbps)
 
 canal: Arte 1
 categoria: Variedades
 logo: https://mondrian.claro.com.br/channels/inverse/arte1.png
 fonte: https://grupoa.satlabscloud.com.br/ARTE_1/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (92% · 3.0 Mbps)
+nome: Verificada (92% · 10.2 Mbps)
 
 canal: AXN
 categoria: Filmes e Séries
@@ -100,46 +100,40 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://grupoa.satlabscloud.com.br/AXN_HD/index.m3u8?token=hxsEyiyJrF4goGNLlASmNrZHl3h0BVsGPcR8
 qualidade: HD
-nome: Verificada (92% · 6.6 Mbps)
+nome: Verificada (92% · 8.9 Mbps)
 fonte: https://eitvplay.appmembers.com.br/event59/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (80% · 5.0 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/f25c01bdc9fbd5bcddd1e6a27ae319c8/error.txt
+nome: Verificada (81% · 5.3 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/8f84d10718db7c775db0fe18f3db10e4/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
+nome: Verificada (67% · 14.1 Mbps)
 
 canal: Band
 categoria: TV Aberta
 logo: https://mondrian.claro.com.br/channels/inverse/band.png
 fonte: https://vipwaytvcdn.multtv.tv.br:5444/TVThathi_Band/720p/index.m3u8
 qualidade: 720p
-nome: Verificada (76% · 2.3 Mbps)
+nome: Verificada (77% · 2.3 Mbps)
 
 canal: Band News
 categoria: Notícias
 logo: https://img.faz-o-eli.online/bandnews.png
 fonte: https://live.lixe.net/hls/g3/BAND%20NEWS%20UHD%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (68% · 71.1 Mbps)
-fonte: https://eitvplay.appmembers.com.br/event31/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
+nome: Verificada (69% · 27.9 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/505791aca7ccdfb3eda31f1f1fbf4c83/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (92% · 4.2 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e3a0addd8e8af085862c4c3cd928afe3/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (75% · 3.3 Mbps)
+nome: Verificada (67% · 3.2 Mbps)
 fonte: https://live.lixe.net/hls/g3/BAND%20NEWS%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (24% · 11.0 Mbps)
+nome: Verificada (27% · 31.9 Mbps)
 
 canal: Band RJ
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/band.png
 fonte: https://grupoa.satlabscloud.com.br/BAND_RIO/tracks-v1a1/mono.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (80% · 8.7 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/38a63ad4bccbce107cc8852c973fd99c/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (75% · 11.6 Mbps)
+nome: Verificada (81% · 11.3 Mbps)
 
 canal: Band RS
 categoria: TV Aberta
@@ -151,12 +145,12 @@ nome: iptv-org-br
 canal: Band SP
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/band.png
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/be9c6df0006b56487a8262c1f71c502b/error.txt
+qualidade: HD · 1280x720
+nome: Verificada (67% · 1.2 Mbps)
 fonte: https://live.lixe.net/hls/g3/BAND%20HDTV%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (24% · 23.8 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d099c80a9772c094f8d4aa9052e052b8/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 3.5 Mbps)
+nome: Verificada (27% · 10.7 Mbps)
 
 canal: BAND SPORTS HD
 categoria: Esportes
@@ -168,9 +162,9 @@ nome: Alternativa esportiva · teste 31/10/2026
 canal: BIS
 categoria: Variedades
 logo: http://www.fontedecanais.me/logos/canais/bis.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/2d8b56714ba9cda46fb31ce81f26b35e/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/18c1a1001e535a7ad6fbc22c5c8628f2/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.8 Mbps)
+nome: Verificada (67% · 10.6 Mbps)
 
 canal: Canal do Boi
 categoria: Variedades
@@ -184,7 +178,7 @@ categoria: TV Aberta
 logo: https://i.imgur.com/OOB7nrS.png
 fonte: https://eitvplay.appmembers.com.br/event8/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (88% · 5.2 Mbps)
+nome: Verificada (88% · 9.5 Mbps)
 
 canal: Canal Futura
 categoria: TV Aberta
@@ -194,7 +188,7 @@ qualidade: HD
 nome: iptv-org-br
 fonte: http://186.219.52.187/futura/index.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (92% · 5.2 Mbps)
+nome: Verificada (92% · 5.7 Mbps)
 
 canal: Canal GOAT (Jogo 1)
 categoria: Esportes
@@ -213,14 +207,14 @@ categoria: Variedades
 logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/canal-rural-br.png
 fonte: http://186.219.52.187/canal_rural/index.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (80% · 3.9 Mbps)
+nome: Verificada (81% · 6.1 Mbps)
 
 canal: Cartoon Network
 categoria: Infantil
 logo: https://img.faz-o-eli.online/cartoonnetwork.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d05c20ceb491a80c33dddc2ee3374146/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e13203ea363fee0d16cf44310c6109ff/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.7 Mbps)
+nome: Verificada (67% · 12.9 Mbps)
 
 canal: CazéTV
 categoria: Esportes
@@ -228,36 +222,36 @@ logo: https://img.faz-o-eli.online/cazetv.png
 fonte: https://amg01391-amg01391c10-tcl-br-9630.playouts.now.amagi.tv/1080p-cc/index.m3u8
 qualidade: FHD · 1920x1080
 nome: Alternativa esportiva · teste 31/10/2026
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/78d3db505860c52fd213df96f315db39/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/3ac73f404ab793cde6725d2bb0bc9248/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 11.1 Mbps)
+nome: Verificada (67% · 12.9 Mbps)
 fonte: https://amg01391-amg01391c10-tcl-br-9630.playouts.now.amagi.tv/240p-cc/index.m3u8
 qualidade: HD
-nome: Verificada (96% · 9.9 Mbps)
+nome: Verificada (96% · 21.3 Mbps)
 
 canal: Cinemax
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/cinemax.png
 fonte: https://live.lixe.net/hls/g3/CineMax%20UHD%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (68% · 19.1 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/b4b334519e353e2937a7c4cfd8cfe166/error.txt
+nome: Verificada (69% · 83.0 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/1c94da9c574c9a336af55537dfb02c3c/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
+nome: Verificada (67% · 8.6 Mbps)
 
 canal: CNN Brasil
 categoria: Notícias
 logo: https://img.faz-o-eli.online/cnnbrasil.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/7ddb6804146899e1b61bc82fb733d6ce/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/8ba9e69d9a8bf2fcbe9f337aeea5fe8a/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 7.2 Mbps)
+nome: Verificada (67% · 4.6 Mbps)
 
 canal: Com Brasil
 categoria: Variedades
 logo: https://i.imgur.com/GrjGwKM.png
 fonte: https://br5093.streamingdevideo.com.br/abc/abc/playlist.m3u8
 qualidade: FHD · 1920x1080
-nome: Verificada (92% · 3.1 Mbps)
+nome: Verificada (92% · 4.5 Mbps)
 
 canal: Cultura Fast (720p)
 categoria: General
@@ -269,113 +263,119 @@ nome: iptv-org-br
 canal: Discovery Channel
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoverychannel.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/9bd737db6448bded3ce81b68e9c25e0a/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/87c01742eed646c154ddccd285d410cc/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 6.0 Mbps)
+nome: Verificada (67% · 11.7 Mbps)
 
 canal: Discovery Home & Health
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoveryhh.png
-fonte: https://eitvplay.appmembers.com.br/event18/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/ab927acee6167ba98416d6070ef87dc4/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (80% · 4.4 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/12ee5563fe4f27e172b743cc0adcb53f/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 5.9 Mbps)
+nome: Verificada (67% · 8.5 Mbps)
 fonte: https://live.lixe.net/hls/g3/DISCOVERY%20H%26H%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 12.2 Mbps)
+nome: Verificada (31% · 47.3 Mbps)
 
 canal: Discovery ID
 categoria: Documentários
 logo: https://mondrian.claro.com.br/channels/inverse/investigacao-discovery.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/467fe66db0983386182a6c3ccae8bc29/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/4a9272897489f546551ca9d5f1fa63c0/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 10.2 Mbps)
+nome: Verificada (67% · 10.4 Mbps)
 
 canal: Discovery Kids
 categoria: Infantil
 logo: https://img.faz-o-eli.online/discoverykids.png
 fonte: https://eitvplay.appmembers.com.br/event42/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (80% · 4.8 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/09e69f54a876b1c5fb078941ea8606e3/error.txt
+nome: Verificada (81% · 6.0 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/0ab6811adcca09fd75246c3a0f1d850a/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 4.5 Mbps)
+nome: Verificada (67% · 2.5 Mbps)
 
 canal: Discovery Science
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoveryscience.png
 fonte: https://eitvplay.appmembers.com.br/event37/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (84% · 5.1 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/2b2b966004a68b92c8ecc1202b679566/error.txt
+nome: Verificada (85% · 8.2 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/dd3d411eefc9dd0de8b53e5fed5b3aa9/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.6 Mbps)
+nome: Verificada (67% · 14.3 Mbps)
 
 canal: Discovery Theater
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoverytheater.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/67e4407778ee5df99c7f7368c5789152/error.txt
+fonte: https://eitvplay.appmembers.com.br/event40/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.3 Mbps)
+nome: Verificada (81% · 4.3 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d17380a03268da7a13958bde2cf523a9/error.txt
+qualidade: HD · 1280x720
+nome: Verificada (67% · 10.3 Mbps)
 fonte: https://live.lixe.net/hls/g3/DISCOVERY%20THEATER%20UHD%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (28% · 36.4 Mbps)
+nome: Verificada (31% · 42.1 Mbps)
 fonte: https://live.lixe.net/hls/g5/DISCOVERY%20THEATER%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 22.6 Mbps)
+nome: Verificada (31% · 5.6 Mbps)
 
 canal: Discovery Turbo
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoveryturbo.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/3b3a194da3802eb265c923b6048dd1ac/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/25fc2785332baa68019dc98179b17bed/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 11.3 Mbps)
+nome: Verificada (67% · 14.3 Mbps)
+fonte: https://eitvplay.appmembers.com.br/event36/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
+qualidade: HD · 1280x720
+nome: Verificada (62% · 6.5 Mbps)
 
 canal: Discovery World
 categoria: Documentários
 logo: https://img.faz-o-eli.online/discoveryworld.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/ec1281a315efff6a863a6df80880270e/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/cfa5f69175caf45f7ffac0e567617fe3/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.0 Mbps)
+nome: Verificada (67% · 10.4 Mbps)
+fonte: https://grupoa.satlabscloud.com.br/DISCOVERY_WORLD_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
+qualidade: HD
+nome: Verificada (46% · 8.1 Mbps)
 
 canal: DumDum
 categoria: Infantil
 logo: https://upload.wikimedia.org/wikipedia/commons/c/c0/DumDum_logo.svg
 fonte: http://186.219.52.187/zoomoo/index.m3u8
 qualidade: SD · 720x576
-nome: Verificada (84% · 5.2 Mbps)
+nome: Verificada (85% · 7.0 Mbps)
 
 canal: ESPN
 categoria: Esportes
 logo: https://img.faz-o-eli.online/espn.png
-fonte: https://grupoa.satlabscloud.com.br/ESPN1/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
-qualidade: HD
-nome: Verificada (92% · 7.7 Mbps)
 fonte: http://181.78.197.59:8000/play/a07z/index.m3u8
 qualidade: HD
 nome: iptv-org-br
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/95d770a6849e1b09c134239d68b6152b/error.txt
+fonte: https://grupoa.satlabscloud.com.br/ESPN1/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
+qualidade: HD
+nome: Verificada (92% · 8.0 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/1aaec94d19c8a326d664876237a632cc/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 7.7 Mbps)
+nome: Verificada (67% · 2.8 Mbps)
 
 canal: ESPN 2
 categoria: Esportes
 logo: https://img.faz-o-eli.online/espn2.png
 fonte: https://grupoa.satlabscloud.com.br/ESPN2/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (92% · 7.4 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/3f22149848e0a734a6c36080d462eaa6/error.txt
+nome: Verificada (92% · 10.2 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e005277f7368b38a0db742832295ede1/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 11.4 Mbps)
+nome: Verificada (67% · 10.6 Mbps)
 
 canal: ESPN 3
 categoria: Esportes
 logo: https://img.faz-o-eli.online/espn3.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/505d414a31ce37c61d44dd78b7880711/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/9afed6df9bbe97a6007eba11edcff106/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 10.0 Mbps)
+nome: Verificada (67% · 10.3 Mbps)
 
 canal: ESPN 4
 categoria: Esportes
@@ -383,19 +383,9 @@ logo: https://redeflixapi.click/assets/channel-logos/f9487ad489e58538efaacad6.we
 fonte: http://181.78.197.59:8000/play/a07n/index.m3u8
 qualidade: HD
 nome: iptv-org-br
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/3ddc7ec7828c327faea7b78aac4eb0c9/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/f9558a1205cdfec629c7df193aa2981e/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.3 Mbps)
-
-canal: ESPN 5
-categoria: Esportes
-logo: https://img.faz-o-eli.online/espn5.png
-fonte: https://eitvplay.appmembers.com.br/event28/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
-qualidade: HD · 1280x720
-nome: Verificada (80% · 5.0 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/efd475fc524181d5881c76c42c54976c/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 5.9 Mbps)
+nome: Verificada (67% · 2.4 Mbps)
 
 canal: ESPN 6
 categoria: Esportes
@@ -403,9 +393,6 @@ logo: https://img.faz-o-eli.online/espn6.png
 fonte: https://grupoa.satlabscloud.com.br/ESPN6/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
 nome: Verificada (92% · 6.8 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e3bb2dba9cd2aa1eecdd1ebda3c8c90d/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.3 Mbps)
 
 canal: Fish TV
 categoria: Esportes
@@ -415,7 +402,7 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://grupoa.satlabscloud.com.br/FISH_TV_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV
 qualidade: HD
-nome: Verificada (92% · 7.9 Mbps)
+nome: Verificada (92% · 7.4 Mbps)
 
 canal: GE TV
 categoria: Esportes
@@ -426,22 +413,16 @@ nome: Alternativa esportiva · teste 31/10/2026
 fonte: https://amg00716-globo-amg00716c1-lg-br-9609.playouts.now.amagi.tv/playlist/amg00716-globo-gefast-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&ads.givn=[NONCE]
 qualidade: FHD · 1920x1080
 nome: Alternativa esportiva · teste 31/10/2026
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/78c696a9ef87377a6af3592810cbb8f8/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 5.7 Mbps)
 
 canal: Globo MG
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/globosp.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/cc0cbfac218ce53d879244ebb644957f/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 6.6 Mbps)
 fonte: https://live.lixe.net/hls/g3/GLOBO%20MINAS%20HD%2B%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (28% · 16.2 Mbps)
+nome: Verificada (31% · 13.7 Mbps)
 fonte: https://live.lixe.net/hls/g3/GLOBO%20MINAS%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 9.5 Mbps)
+nome: Verificada (31% · 55.5 Mbps)
 
 canal: Globo PR
 categoria: TV Aberta
@@ -449,19 +430,13 @@ fonte: http://governosptx.org:80/3llohwk4g9/kwf099q30o/1169008.m3u8
 qualidade: FHD · 1920x1080
 nome: RPC TV · Curitiba · verificada em 13/11/2026
 
-canal: Globo RJ
-categoria: TV Aberta
-logo: https://img.faz-o-eli.online/globorj.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/0025626c8a9c492935125895c6f30dce/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.6 Mbps)
-
 canal: Globo SP
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/globosp.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/19f156a6f50ef01c72e10dc5516d0b32/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
+fonte: http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8
+nome: Reserva · Globo Bahia (programação nacional)
+fonte: http://138.204.86.4:8080/GLOBO_HD/index.m3u8
+nome: Reserva · Globo HD (outra praça)
 
 canal: GloboNews
 categoria: Notícias
@@ -469,15 +444,12 @@ logo: https://img.faz-o-eli.online/globonews.png
 fonte: http://79.127.238.228:14093
 qualidade: HD
 nome: iptv-org-br
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/59b4f7636a1a4900b83e29d907a3f6c9/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 7.9 Mbps)
 fonte: https://live.lixe.net/hls/g6/GLOBO%20News%20UHD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 65.0 Mbps)
+nome: Verificada (31% · 22.2 Mbps)
 fonte: https://live.lixe.net/hls/g3/GLOBO%20NEWS%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 2.1 Mbps)
+nome: Verificada (31% · 22.5 Mbps)
 
 canal: Globoplay Novelas
 categoria: Filmes e Séries
@@ -485,133 +457,107 @@ logo: https://img.faz-o-eli.online/globonovelas.prev.png
 fonte: http://79.127.238.228:14455
 qualidade: HD
 nome: iptv-org-br
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/177a0cb3927d30c460d4b8c455bf5e8e/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 8.8 Mbps)
 fonte: https://live.lixe.net/hls/g3/Globoplay%20Novelas%20HD%2B%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (28% · 33.8 Mbps)
+nome: Verificada (31% · 17.1 Mbps)
 
 canal: Gloob
 categoria: Infantil
 logo: https://img.faz-o-eli.online/gloob.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e33e21b4ed6f6362f81deb737b48a2b1/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 11.0 Mbps)
 fonte: https://live.lixe.net/hls/g3/GLOOB%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (24% · 36.0 Mbps)
-
-canal: GNT
-categoria: Variedades
-logo: https://img.faz-o-eli.online/gnt.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/db6b857c3d2c553325c9505b7fdfa8fa/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 5.7 Mbps)
+nome: Verificada (27% · 13.1 Mbps)
 
 canal: HBO
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hbo.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/659520c3770db38fb906d54bd96137dc/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.6 Mbps)
+fonte: https://streaming.sattvgo.com.br/HBO/playlist.m3u8
+qualidade: HD
+nome: iptv-org-br
+fonte: https://streaming.sattvgo.com.br/HBO_PLUS/playlist.m3u8
+qualidade: HD
+nome: iptv-org-br
 
 canal: HBO Family
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hbofamily.png
 fonte: https://eitvplay.appmembers.com.br/event90/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (96% · 5.0 Mbps)
+nome: Verificada (96% · 5.4 Mbps)
 fonte: https://grupoa.satlabscloud.com.br/HBO_FAMILY/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (68% · 5.7 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/df453d99ec3c1e175d75dfeed9d7be00/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 7.4 Mbps)
+nome: Verificada (69% · 10.1 Mbps)
 
 canal: HBO Mundi
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hbomundi.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/39dd6d57bedab262773100571183a2d5/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/598763547ce94096105e406fafd060f8/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.4 Mbps)
+nome: Verificada (67% · 7.1 Mbps)
 fonte: https://live.lixe.net/hls/g3/HBO%20MUNDI%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 3.9 Mbps)
+nome: Verificada (31% · 39.3 Mbps)
 fonte: https://cdn-rs1.satlabscloud.com.br/HBO_MUNDI_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: 720p
-nome: Verificada (60% · 5.3 Mbps)
+nome: Verificada (62% · 9.3 Mbps)
 
 canal: HBO Plus
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hboplus.png
 fonte: https://grupoa.satlabscloud.com.br/HBO_PLUS/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: 720p
-nome: Verificada (92% · 4.3 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/31d5229101cba1ac2ae98c2b70fb6fef/error.txt
+nome: Verificada (92% · 7.2 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/5fd0a8c9cadc25d3c9bf9968a5f767ce/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.4 Mbps)
+nome: Verificada (67% · 13.1 Mbps)
 
 canal: HBO Pop
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hbopop.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/194d27a54b814bbdcfd2a99c29488439/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e1de3676fb1847149589dc51fcafc725/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.3 Mbps)
+nome: Verificada (67% · 10.3 Mbps)
+fonte: https://gvtelecom.satlabscloud.com.br/HBO_POP_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
+qualidade: 720p
+nome: Verificada (58% · 10.1 Mbps)
 
 canal: HBO Signature
 categoria: Filmes e Séries
 logo: https://mondrian.claro.com.br/channels/inverse/hbo-signature.png
 fonte: https://grupoa.satlabscloud.com.br/HBO_SIGNATURE/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV
 qualidade: HD
-nome: Verificada (84% · 6.1 Mbps)
+nome: Verificada (85% · 8.0 Mbps)
 fonte: https://eitvplay.appmembers.com.br/event91/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (84% · 3.5 Mbps)
-fonte: https://net11.sattvgo.com.br/HBO_SIGNATURE/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
-qualidade: 720p
-nome: Verificada (72% · 6.0 Mbps)
+nome: Verificada (85% · 5.9 Mbps)
 
 canal: HBO2
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/hbo2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/43fe93f01f8bf99800aff556a1c432f7/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.6 Mbps)
+fonte: https://streaming.sattvgo.com.br/HBO2/playlist.m3u8
+qualidade: HD
+nome: iptv-org-br
 
 canal: HGTV
 categoria: Variedades
 logo: https://img.faz-o-eli.online/hgtv.png
 fonte: https://grupoa.satlabscloud.com.br/HGTV_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (84% · 7.6 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/1efe4c2d6baa7883cc5c5be8ed5d7ba5/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 11.5 Mbps)
+nome: Verificada (85% · 11.1 Mbps)
 
 canal: History
 categoria: Documentários
 logo: https://img.faz-o-eli.online/history.png
 fonte: https://grupoa.satlabscloud.com.br/HISTORY_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV
 qualidade: HD
-nome: Verificada (92% · 4.8 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/4055be54e69909b1758db741ddec081c/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.4 Mbps)
-
-canal: History 2
-categoria: Documentários
-logo: https://img.faz-o-eli.online/history2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d32c2c261ba198074a54f1bce765d378/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 10.0 Mbps)
+nome: Verificada (92% · 7.1 Mbps)
 
 canal: Jovem Pan News
 categoria: Notícias
 logo: https://www.tvlogo.org/brazil/jovem-pan-news-br.png
 fonte: https://amg01391-amg01391c3-tcl-spain-5038.playouts.now.amagi.tv/playlist1080-p.m3u8
 qualidade: 1080p
-nome: Verificada (96% · 118.2 Mbps)
+nome: Verificada (96% · 41.3 Mbps)
 
 canal: KpopTV Play (720p)
 categoria: Music
@@ -632,35 +578,21 @@ categoria: 24 Horas
 logo: https://images.pluto.tv/channels/6077045b6031bd00078de127/colorLogoPNG_1785430539950.png
 fonte: https://amg00627-amg00627c9-runtime-latam-2613.playouts.now.amagi.tv/ts-us-w2-n1/playlist/amg00627-banijayfast-masterchefbrazil-runtimelatam/cb543d167c6c618784cb3760cef342a0f94b1fde1d6988693eb5518975d1073edce2a59caa08ff16388f1ede7f0a66413a3e951fda77118fd87eb141453c5728cfffe729a2c05616b7db083429b56a062a866a68ac39437ed0e21f48a238b6720a5aa82a66443d80b846ac7352db80148b61299bce8c37683f03409a5e5afba358b38ab50a5ad969a1af1c56953145f59647c0dd4ebdd4d20883448e7fa7099c93a68ace42d381c77efc02b036510f7a2fc98528cbfbb5d7b0eb01b321c2493c7c77d4e1f5dc5c3d9c4e4f2e8095a98c448fdd4a1447fb0d04b4158c47c411876eb800a4e034d1c52c03f0204bcef7f8a228e0d5a19ff73a71c90e6a7e5bbc011eaac66e1174c86298122a2d9cf28173eea645c7e673d5e62e7559b158362bb90a43b810f4f8fc9ba8aec6bf9d083f4209079454a19b22e828d24798cf062d5377e3ccf048e989c3573c6e4ec9d5108453538ed28587d019288a4e2f1ab930970b5e2cfb3d622ab176b9826a38c0662b952531fe6f308269f5ac63a0f48cab556df596ec6acb42c3f94adeff09ac2d1b5c01b8fd651f66446fdfe36342612c930bb49d9aaf274933edf1ccecc91c6d546e59015acbc7e377d4df957953468f03683006657dfc33df67db0f5e136e984ea1cb2740c5577163b6dd703733419fcba38e94d9cc50c716fec6fe2b20285665a9496b036ad4b3cd14bd0f42707e52971c262499024949fe9ad9effad13a9b7c05109ca8a6054b0f3f8d3f8d662d6d5d57dc5c82626e/145/1920x1080_6046040/index.m3u8
 qualidade: 1080p
-nome: Verificada (96% · 25.6 Mbps)
-
-canal: MAX 02
-categoria: Filmes e Séries
-logo: http://www.fontedecanais.gs/logos/canais/max.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/32107f431b6d761e53899da6b0a7e671/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 128.8 Mbps)
-
-canal: Megapix
-categoria: Filmes e Séries
-logo: https://img.faz-o-eli.online/megapix.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/c0c1d56fa13193a3a8ccdb081282768c/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.6 Mbps)
+nome: Verificada (96% · 967.8 Mbps)
 
 canal: Multishow
 categoria: Variedades
 logo: https://img.faz-o-eli.online/multishow.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/360fc26861c3beb85016a155a2c82a6f/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/17518340864b023916e89ca0c21edd23/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 11.9 Mbps)
+nome: Verificada (67% · 9.8 Mbps)
 
 canal: Music Box Brazil
 categoria: Música
 logo: https://pixcdn.cfd/stella/img/j7NQGW/logo.png
 fonte: https://live.lixe.net/hls/g3/Music%20Box%20Brazil%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (68% · 7.6 Mbps)
+nome: Verificada (69% · 78.0 Mbps)
 
 canal: MyTime Movie Network (Brazil) (720p)
 categoria: Movies
@@ -674,90 +606,69 @@ categoria: Esportes
 logo: https://img.faz-o-eli.online/paramountplus.png
 fonte: https://live.lixe.net/hls/g3/Paramount%2B%201%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 24.8 Mbps)
-
-canal: Paramount+ (Jogo 2)
-categoria: Esportes
-logo: https://www.fontedecanais.gs/logos/canais/paramountplus.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/c6eddcc6cad203163287e157838919d5/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 55.6 Mbps)
-
-canal: PlayTV
-categoria: TV Aberta
-logo: https://i.imgur.com/Ikrj3lk.png
-fonte: https://isaocorp.cloudecast.com/playtv/index.m3u8
-qualidade: FHD · 1920x1080
-nome: Verificada (76% · 8.4 Mbps)
+nome: Verificada (31% · 55.6 Mbps)
 
 canal: Premiere 2
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/2506fc74cfe80f36ebe7c49269500a81/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/1ee37093d7f806255a02d15357a6c6f9/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 0.8 Mbps)
+nome: Verificada (67% · 1.0 Mbps)
 
 canal: Premiere 3
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/54b970d1745f659dda5a6e82c028e291/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 1.6 Mbps)
+fonte: https://manotv.s.gy/Pr3/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
 
 canal: Premiere 4
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
 fonte: https://live.lixe.net/hls/g3/PREMIERE%204%20UHD%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (68% · 10.3 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/ffe7e2bb6c17f5d59c87728fd3afbd2a/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 1.4 Mbps)
+nome: Verificada (69% · 9.9 Mbps)
 
 canal: Premiere 5
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/bddab93c768cd2deba126abb0dbf35e1/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 1.0 Mbps)
+fonte: https://manotv.s.gy/Pr5/index.m3u8
+qualidade: FHD · 1920x1080
+nome: Alternativa esportiva · teste 31/10/2026
 
 canal: Premiere 6
 categoria: Esportes
 logo: https://mondrian.claro.com.br/channels/inverse/premiere.png
 fonte: https://live.lixe.net/hls/g3/PREMIERE%206%20HD%2B%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (64% · 7.2 Mbps)
+nome: Verificada (65% · 78.5 Mbps)
 
 canal: Premiere 7
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
 fonte: https://live.lixe.net/hls/g3/PREMIERE%207%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 2.3 Mbps)
+nome: Verificada (31% · 8.0 Mbps)
 
 canal: Premiere Clubes
 categoria: Esportes
 logo: https://img.faz-o-eli.online/premiere.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d0ee7616def78ce2a005d49ba770006e/error.txt
+fonte: https://manotv.s.gy/Pr01/index.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.6 Mbps)
+nome: Alternativa esportiva · teste 31/10/2026
+fonte: http://202555.halfa.win:80/streamyou/202555/11.m3u8
+qualidade: HD · 1280x720
+nome: Alternativa esportiva · teste 31/10/2026
 
 canal: Record
 categoria: TV Aberta
 logo: https://mondrian.claro.com.br/channels/inverse/record-tv.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/6b4da7a645ef36fd9bc66bd3bc24bd79/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 10.5 Mbps)
 fonte: https://eitvplay.appmembers.com.br/event96/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (90% · 2.8 Mbps)
-
-canal: Record GO
-categoria: TV Aberta
-logo: https://img.faz-o-eli.online/record.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/27cec118326a80503c3def31e0d9f1b9/error.txt
+nome: Verificada (90% · 6.8 Mbps)
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/7de49955144a3d6948c882d8e2ec9191/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 4.6 Mbps)
+nome: Verificada (67% · 11.3 Mbps)
 
 canal: Record News
 categoria: Notícias
@@ -767,33 +678,20 @@ qualidade: 720p
 nome: free-tv
 fonte: https://rnw-rn-samsungtvplus.otteravision.com/rnw/rn/rnw_rn.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (92% · 132.0 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/269301b355314a6e99a27421873a3a9e/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.9 Mbps)
+nome: Verificada (92% · 79.7 Mbps)
 fonte: https://live.lixe.net/hls/g1/Record%20News%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (24% · 38.6 Mbps)
-
-canal: Record RJ
-categoria: TV Aberta
-logo: https://img.faz-o-eli.online/record.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/93063e332f02f08eda772126bee7f931/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 6.0 Mbps)
+nome: Verificada (27% · 15.2 Mbps)
 
 canal: Record SP
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/record.png
 fonte: https://live.lixe.net/hls/g6/Record%20TV%20SP%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (68% · 23.8 Mbps)
+nome: Verificada (69% · 30.8 Mbps)
 fonte: https://eitvplay.appmembers.com.br/event96/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (90% · 5.4 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/15c46cab2489f784bfb0c337cdc84227/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 10.9 Mbps)
+nome: Verificada (90% · 6.1 Mbps)
 
 canal: Rede Brasil
 categoria: TV Aberta
@@ -803,7 +701,7 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://grupoa.satlabscloud.com.br/REDE_BRASIL_HD/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV
 qualidade: HD
-nome: Verificada (88% · 6.1 Mbps)
+nome: Verificada (88% · 7.5 Mbps)
 fonte: https://video09.logicahost.com.br/redebrasiloficial/redebrasiloficial/playlist.m3u8
 qualidade: 1080p
 nome: free-tv
@@ -830,110 +728,76 @@ qualidade: HD
 nome: iptv-org-br
 fonte: http://186.219.52.187/rede_vida/index.m3u8
 qualidade: SD · 720x576
-nome: Verificada (88% · 5.7 Mbps)
-
-canal: RedeTV!
-categoria: TV Aberta
-logo: https://www.tvlogo.org/brazil/rede-tv-br.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/c094dade8abe44418a9dba47032f2ee6/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.7 Mbps)
+nome: Verificada (88% · 12.3 Mbps)
 
 canal: RIT
 categoria: Variedades
 logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/rit-br.png
 fonte: https://acesso.ecast.site:3648/live/ritlive.m3u8
 qualidade: FHD · 1920x1080
-nome: Verificada (88% · 9.2 Mbps)
+nome: Verificada (88% · 10.0 Mbps)
 fonte: https://stream.ecast.com.br/rit-tv/tracks-v1a1/mono.m3u8
 qualidade: 1080p
-nome: Verificada (84% · 9.2 Mbps)
+nome: Verificada (85% · 10.7 Mbps)
+fonte: https://eitvplay.appmembers.com.br/event139/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
+qualidade: HD · 1280x720
+nome: Verificada (69% · 9.3 Mbps)
 
 canal: Runtime Ação
 categoria: Filmes e Séries
 logo: https://i.imgur.com/3rM8nL2.png
 fonte: https://run-rt-ra.otteravision.com/run/rt_ra/rt_ra_720.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (92% · 126.2 Mbps)
+nome: Verificada (92% · 666.3 Mbps)
 
 canal: SBT
 categoria: TV Aberta
 logo: https://mondrian.claro.com.br/channels/inverse/sbt.png
 fonte: https://6836041ea1117.streamlock.net/cverde/cverde/playlist.m3u8
 qualidade: FHD · 1920x1080
-nome: Verificada (88% · 10.4 Mbps)
-
-canal: SBT RJ
-categoria: TV Aberta
-logo: https://img.faz-o-eli.online/sbt.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/df6a27409609e28d34be1680bfca9d70/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
-
-canal: SBT SP
-categoria: TV Aberta
-logo: https://img.faz-o-eli.online/sbt.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/efa9481b756344087df4e5028de55a2c/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.6 Mbps)
+nome: Verificada (88% · 13.0 Mbps)
 
 canal: Sony Channel
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/sonychannel.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/03670d3d968d23a4d35efb5a3cfe9b81/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 11.2 Mbps)
 fonte: https://live.lixe.net/hls/g3/SONY%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 28.2 Mbps)
-fonte: http://170.83.16.50/SONY_CHANNEL/index.m3u8
-qualidade: HD
-nome: iptv-org-br
+nome: Verificada (31% · 10.7 Mbps)
 
 canal: Sony Movies
 categoria: Filmes e Séries
 logo: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlvVNvA9xkaJssacSJ4G9lPoD_iR7NQoR30kArHG_OYg&s=10
 fonte: https://grupoa.satlabscloud.com.br/SONY_MOVIES/index.m3u8?token=WdS7zWq3VkMZEiAMjl4J4FqMFjkNjpkV
 qualidade: HD
-nome: Verificada (88% · 2.1 Mbps)
+nome: Verificada (88% · 3.7 Mbps)
 
 canal: Space
 categoria: Filmes e Séries
 logo: https://img.faz-o-eli.online/space.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/6baeca34f2c9e6677b7d06b142dcf0ce/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
+fonte: https://streaming.sattvgo.com.br/SPACE_HD/playlist.m3u8
+qualidade: HD
+nome: iptv-org-br
 
 canal: SporTV
 categoria: Esportes
 logo: https://img.faz-o-eli.online/sportv.png
 fonte: https://live.lixe.net/hls/g3/SporTV%204K%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (68% · 19.3 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e41a2f6efc471c6d483d6b6b187ddd0a/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
+nome: Verificada (69% · 33.9 Mbps)
 
 canal: SporTV 2
 categoria: Esportes
 logo: https://img.faz-o-eli.online/sportv2.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/a38f5f2bc7d3f2ee6085ce23f11414bf/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/231daac865d0ec10411be8522b0872dd/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 6.5 Mbps)
+nome: Verificada (67% · 6.6 Mbps)
 
 canal: SporTV 3
 categoria: Esportes
 logo: https://img.faz-o-eli.online/sportv3.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/e48b3ba7fd689b34d7103db3c5edbc6b/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d163906fdb80164b66fe1800dfc26216/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 9.1 Mbps)
-
-canal: SportyNet
-categoria: Esportes
-logo: https://img.faz-o-eli.online/sportynet.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/09b46fc643ef17c8316b6e19ff9386ac/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.5 Mbps)
+nome: Verificada (67% · 11.0 Mbps)
 
 canal: Telecine Action
 categoria: Filmes e Séries
@@ -941,12 +805,12 @@ logo: https://img.faz-o-eli.online/telecineaction.png
 fonte: http://46.151.196.223:14326
 qualidade: HD
 nome: iptv-org-br
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/77edf233caf4aeb4ca3417770cd23116/error.txt
+fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/3bc17461de376826adbbf1a1236bdb39/error.txt
 qualidade: HD · 1280x720
-nome: Verificada (67% · 12.0 Mbps)
+nome: Verificada (67% · 14.1 Mbps)
 fonte: https://live.lixe.net/hls/g5/Telecine%20Action%20UHD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (48% · 27.2 Mbps)
+nome: Verificada (50% · 18.2 Mbps)
 
 canal: Telecine Cult
 categoria: Filmes e Séries
@@ -955,9 +819,6 @@ fonte: http://45.185.15.154:9080/stream/64/index.m3u8
 qualidade: 720p
 nome: iptv-org-br
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/a6f7b66c3b0482d5dfd249295abf43f0/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 6.6 Mbps)
 
 canal: Telecine Fun
 categoria: Filmes e Séries
@@ -966,16 +827,6 @@ fonte: http://45.185.15.154:9080/stream/63/index.m3u8
 qualidade: 720p
 nome: iptv-org-br
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/399fc0a44532c8a9fb2441dbf44a6f16/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.2 Mbps)
-
-canal: Telecine Pipoca
-categoria: Filmes e Séries
-logo: https://img.faz-o-eli.online/telecinepipoca.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/34de3cd06950dba938c580857b55a18f/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.3 Mbps)
 
 canal: Telecine Premium
 categoria: Filmes e Séries
@@ -984,12 +835,9 @@ fonte: http://45.185.15.154:9080/stream/28/index.m3u8
 qualidade: 720p
 nome: iptv-org-br
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/f2e178420b0615e25220923020ad28d8/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 12.5 Mbps)
 fonte: https://live.lixe.net/hls/g3/Telecine%20Premium%20UHD%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (48% · 22.9 Mbps)
+nome: Verificada (50% · 48.8 Mbps)
 
 canal: Telecine Touch
 categoria: Filmes e Séries
@@ -998,12 +846,9 @@ fonte: http://45.185.15.154:9080/stream/29/index.m3u8
 qualidade: 720p
 nome: iptv-org-br
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/d2b0273f4d9e2810216e3e8c0007de03/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 11.6 Mbps)
 fonte: https://live.lixe.net/hls/g3/Telecine%20Touch%20HD%2B%20TV/index.m3u8
 qualidade: FHD
-nome: Verificada (48% · 34.0 Mbps)
+nome: Verificada (50% · 47.4 Mbps)
 
 canal: TLC
 categoria: Variedades
@@ -1013,17 +858,14 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://grupoa.satlabscloud.com.br/TLC_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD
-nome: Verificada (80% · 6.7 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/9952d7187f282b5cf19675ad966e81b3/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.4 Mbps)
+nome: Verificada (81% · 8.2 Mbps)
 
 canal: TNT
 categoria: Esportes
 logo: https://img.faz-o-eli.online/tnt.png
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/227b4f0417690c1fab705904bb4331b9/error.txt
+fonte: http://138.204.86.4:8080/TNT_HD/index.m3u8
 qualidade: HD · 1280x720
-nome: Verificada (67% · 4.0 Mbps)
+nome: Alternativa esportiva · teste 31/10/2026
 
 canal: Tooncast
 categoria: Infantil
@@ -1033,7 +875,7 @@ qualidade: 480p
 nome: iptv-org-br
 fonte: https://eitvplay.appmembers.com.br/event49/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (92% · 5.0 Mbps)
+nome: Verificada (92% · 9.7 Mbps)
 fonte: http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/69.m3u8
 qualidade: HD
 nome: iptv-org-por
@@ -1070,23 +912,17 @@ categoria: TV Aberta
 logo: https://mondrian.claro.com.br/channels/inverse/tv-aparecida.png
 fonte: https://live.lixe.net/hls/g3/TV%20Aparecida%20HD%20TV/index.m3u8
 qualidade: HD
-nome: Verificada (28% · 36.6 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/355688bf7ac02aaf06a1124e9f8e09b4/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 5.0 Mbps)
+nome: Verificada (31% · 94.3 Mbps)
 
 canal: TV Cultura
 categoria: TV Aberta
 logo: https://img.faz-o-eli.online/cultura.png
 fonte: https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
 qualidade: HD
-nome: Verificada (96% · 1.8 Mbps)
+nome: Verificada (96% · 2.9 Mbps)
 fonte: https://grupoa.satlabscloud.com.br/TV_CULTURA_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx
 qualidade: HD · 1280x720
-nome: Verificada (92% · 5.8 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/23ba814d5e04e80417aa8379e4c2d12a/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.9 Mbps)
+nome: Verificada (92% · 9.1 Mbps)
 
 canal: TV Evangelizar
 categoria: Variedades
@@ -1103,17 +939,17 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://video08.logicahost.com.br/tvc21/tvc21/chunklist_w930922724.m3u8
 qualidade: 720p
-nome: Verificada (92% · 2.7 Mbps)
+nome: Verificada (92% · 2.9 Mbps)
 fonte: https://painel.redegazetabrasil.com.br/hls/canal1/index.m3u8
 qualidade: HD
-nome: Verificada (88% · 9.2 Mbps)
+nome: Verificada (88% · 7.9 Mbps)
 
 canal: TV Justiça
 categoria: TV Aberta
 logo: https://mondrian.claro.com.br/channels/inverse/tv-justica.png
 fonte: https://grupoa.satlabscloud.com.br/TV_JUSTICA/index.m3u8?token=TLGacFXd0gIXIuo2u8Zj7f4FE5J2vtgf
 qualidade: HD
-nome: Verificada (88% · 6.8 Mbps)
+nome: Verificada (88% · 8.8 Mbps)
 fonte: http://170.83.16.50/TV_JUSTICA/index.m3u8
 qualidade: HD
 nome: iptv-org-br
@@ -1123,7 +959,7 @@ categoria: Variedades
 logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/novo-tempo-br.png
 fonte: https://eitvplay.appmembers.com.br/event74/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD
-nome: Verificada (68% · 5.6 Mbps)
+nome: Verificada (69% · 8.0 Mbps)
 
 canal: TV Pai Eterno
 categoria: Variedades
@@ -1133,10 +969,7 @@ qualidade: HD
 nome: iptv-org-br
 fonte: https://eitvplay.appmembers.com.br/event142/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
 qualidade: HD · 1280x720
-nome: Verificada (76% · 5.2 Mbps)
-fonte: https://879dbfe3a7d15d845fc3426c009281a8.sv-nl-07-cloudfront-net.lat/stream/335e42829d0ba9ade80195462f43dcb7/error.txt
-qualidade: HD · 1280x720
-nome: Verificada (67% · 9.2 Mbps)
+nome: Verificada (77% · 7.6 Mbps)
 
 canal: TV Senado
 categoria: TV Aberta
@@ -1144,6 +977,9 @@ logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/t
 fonte: http://170.83.16.50/TV_SENADO/index.m3u8
 qualidade: HD
 nome: iptv-org-br
+fonte: https://eitvplay.appmembers.com.br/event11/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
+qualidade: HD · 1280x720
+nome: Verificada (85% · 8.7 Mbps)
 
 canal: TVE Bahia
 categoria: TV Aberta
@@ -1158,9 +994,6 @@ logo: https://i.imgur.com/vstHOYx.png
 fonte: https://video01.logicahost.com.br/tvideonews/tvideonews/playlist.m3u8
 qualidade: HD
 nome: iptv-org-br
-fonte: https://eitvplay.appmembers.com.br/event100/index.m3u8?token=jzFQQe9OVYP1ycd5Cqe0Av7tzx6QRtgJ
-qualidade: HD · 1280x720
-nome: Verificada (84% · 5.1 Mbps)
 
 canal: Woohoo
 categoria: Esportes
