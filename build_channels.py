@@ -1,14 +1,18 @@
 """Valida fontes publicas de canais ao vivo e gera canais-ativos.txt, canais-verificados.tsv e canais-saude.json."""
+import argparse
+import base64
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import ssl
 import subprocess
+import sys
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
@@ -23,8 +27,35 @@ FREE_TV_BR_URL = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist
 DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 REQUEST_TIMEOUT = 4.5
 FFPROBE_BIN = shutil.which('ffprobe')
+FFMPEG_BIN = shutil.which('ffmpeg')
 MAX_WORKERS = 20
+VISUAL_MAX_WORKERS = 8
 MAX_SOURCES_PER_CHANNEL = 10
+DECISIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/decisions'
+DECISION_MODEL = 'gemini-decision-2'
+VISUAL_REJECT_THRESHOLD = 0.70
+
+VISUAL_RUBRIC = {
+    'context': (
+        'Inspect this captured video frame from a live Brazilian TV channel stream. '
+        'Determine whether it shows active broadcast content (normal programming, news, sports, commercials) '
+        'versus a broken/unusable stream.'
+    ),
+    'questions': {
+        'is_blank_or_solid_screen': {
+            'type': 'noul',
+            'instructions': 'Is the frame completely black, completely white, completely grey/green, or an empty solid color with no actual TV broadcast content?',
+        },
+        'is_test_pattern_or_offline_slate': {
+            'type': 'noul',
+            'instructions': "Does the frame show SMPTE color bars, a 'no signal' / 'sem sinal' / 'off air' / 'fora do ar' / 'transmissao encerrada' / 'geo-blocked' / 'indisponivel' / 'error' notice slate instead of actual TV programming?",
+        },
+        'is_severely_corrupted': {
+            'type': 'noul',
+            'instructions': 'Is the frame severely corrupted with heavy green/pink macroblocking artifacts making the broadcast unwatchable?',
+        },
+    },
+}
 
 ALIASES = {
     'tv cultura': 'cultura fast',
@@ -322,6 +353,96 @@ def is_valid_media_bytes(data: bytes) -> bool:
     return False
 
 
+def load_gemini_api_key() -> str:
+    env_key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if env_key:
+        return env_key
+    if sys.platform == 'win32':
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as rk:
+                val, _ = winreg.QueryValueEx(rk, 'GEMINI_API_KEY')
+                if isinstance(val, str) and val.strip():
+                    return val.strip()
+        except OSError:
+            pass
+    return ''
+
+
+def extract_frame_jpeg(payload: bytes) -> bytes | None:
+    if not FFMPEG_BIN or not payload:
+        return None
+    try:
+        proc = subprocess.run(
+            [
+                FFMPEG_BIN, '-v', 'error', '-i', 'pipe:0',
+                '-frames:v', '1',
+                '-vf', "scale='min(640,iw)':-2",
+                '-q:v', '6',
+                '-f', 'image2pipe', '-vcodec', 'mjpeg', 'pipe:1',
+            ],
+            input=payload,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=6,
+        )
+        if proc.returncode == 0 and proc.stdout and len(proc.stdout) >= 500:
+            return proc.stdout
+    except Exception:
+        pass
+    return None
+
+
+def _extract_noul_prob(ans) -> float:
+    if not isinstance(ans, dict):
+        return 0.0
+    for key in ('noul', 'probability', 'value', 'score'):
+        val = ans.get(key)
+        if isinstance(val, (int, float)):
+            return float(val)
+    return 0.0
+
+
+def check_frame_visual_decision(frame_jpg: bytes, api_key: str) -> tuple[bool, str, float]:
+    """Avalia um frame JPEG via Gemini Decisions API (0 output tokens). Fail-open em erro transitorio."""
+    if not frame_jpg or not api_key:
+        return True, 'skipped', 0.0
+    payload = {
+        'model': DECISION_MODEL,
+        'input': [
+            {'type': 'text', 'text': VISUAL_RUBRIC['context']},
+            {'type': 'image', 'mime_type': 'image/jpeg', 'data': base64.b64encode(frame_jpg).decode('ascii')},
+        ],
+        'questions': VISUAL_RUBRIC['questions'],
+    }
+    req = Request(
+        DECISIONS_URL,
+        data=json.dumps(payload).encode('utf-8'),
+        headers={
+            'Content-Type': 'application/json',
+            'x-goog-api-key': api_key,
+        },
+        method='POST',
+    )
+    try:
+        with urlopen(req, timeout=15, context=SSL_CTX) as resp:
+            body = resp.read(256 * 1024)
+        parsed = json.loads(body.decode('utf-8', errors='replace') or '{}')
+        answers = parsed.get('answers') or {}
+        worst_id = 'ok'
+        worst_prob = 0.0
+        for qid in VISUAL_RUBRIC['questions']:
+            prob = _extract_noul_prob(answers.get(qid))
+            if prob > worst_prob:
+                worst_prob = prob
+                worst_id = qid
+            if prob >= VISUAL_REJECT_THRESHOLD:
+                return False, f'{qid}:{prob:.2f}', prob
+        return True, f'ok:{worst_prob:.2f}', worst_prob
+    except Exception:
+        return True, 'api_error_skip', 0.0
+
+
 def probe_streams_with_ffprobe(payload: bytes) -> tuple[bool, int]:
     """Retorna (valido, height). Quando ffprobe nao consegue inspecionar chunk, retorna (True, 0)."""
     if not FFPROBE_BIN or not payload:
@@ -392,7 +513,7 @@ def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None,
     return init_url, [u for u, _ in items]
 
 
-def verify_source(src: dict) -> dict:
+def verify_source(src: dict, capture_frame: bool = False) -> dict:
     """Retorna resultado com status: 'ok', 'slow', 'geo' (bloqueio/timeout recuperavel) ou 'dead'."""
     url = src['url']
     referer = src['referer']
@@ -462,6 +583,7 @@ def verify_source(src: dict) -> dict:
                 measured_height = max(measured_height, ff_height)
 
             bench_url, bench_dur = seg_items[-1]
+            frame_bytes = probe_payload
             if len(seg_items) > 1 and bench_url != seg1 and valid_http_url(bench_url):
                 t_dl = time.monotonic()
                 sc_last, _, sdata_last = http_get_bytes(bench_url, referer, ua, 2_621_440)
@@ -470,6 +592,7 @@ def verify_source(src: dict) -> dict:
                     return {'status': 'dead', 'src': src}
                 mbps = (len(sdata_last) * 8 / 1_000_000) / dl_sec
                 speed_ratio = (bench_dur / dl_sec) if bench_dur > 0 else 0.0
+                frame_bytes = init_bytes + sdata_last
             else:
                 t_dl = time.monotonic()
                 sc_full, _, sdata_full = http_get_bytes(seg1, referer, ua, 2_621_440)
@@ -477,6 +600,7 @@ def verify_source(src: dict) -> dict:
                 if sc_full in (200, 206) and len(sdata_full) >= 512:
                     mbps = (len(sdata_full) * 8 / 1_000_000) / dl_sec
                     speed_ratio = (dur1 / dl_sec) if dur1 > 0 else 0.0
+                    frame_bytes = init_bytes + sdata_full
                 else:
                     mbps = (len(sdata) * 8 / 1_000_000) / dl_seg1
                     speed_ratio = (dur1 / dl_seg1) if dur1 > 0 else 0.0
@@ -493,6 +617,10 @@ def verify_source(src: dict) -> dict:
             }
             if bench_dur > 0 and speed_ratio < 0.85:
                 return {'status': 'slow', 'src': enriched}
+            if capture_frame:
+                frame_jpg = extract_frame_jpeg(frame_bytes)
+                if frame_jpg:
+                    enriched['_frame_jpg'] = frame_jpg
             return {'status': 'ok', 'src': enriched}
         elif len(data) < 2048 or not is_valid_media_bytes(data):
             return {'status': 'dead', 'src': src}
@@ -502,19 +630,26 @@ def verify_source(src: dict) -> dict:
                 return {'status': 'dead', 'src': src}
             if ff_height > 0:
                 measured_height = max(measured_height, ff_height)
+            frame_bytes = data
             t_raw = time.monotonic()
             try:
                 rc, _, rdata = http_get_bytes(url, referer, ua, 1_048_576)
                 dl_raw = max(time.monotonic() - t_raw, 0.01)
                 if rc in (200, 206) and len(rdata) >= 2048:
                     mbps = (len(rdata) * 8 / 1_000_000) / dl_raw
+                    frame_bytes = rdata
             except Exception:
                 dl_raw = max(time.monotonic() - t0, 0.01)
                 mbps = (len(data) * 8 / 1_000_000) / dl_raw
 
         latency_ms = int((time.monotonic() - t0) * 1000)
         host = (urlparse(url).hostname or '').lower()
-        return {'status': 'ok', 'src': {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host, 'mbps': round(mbps, 2), 'speed_ratio': round(speed_ratio, 2)}}
+        enriched = {**src, 'latency_ms': latency_ms, 'height': measured_height, 'host': host, 'mbps': round(mbps, 2), 'speed_ratio': round(speed_ratio, 2)}
+        if capture_frame:
+            frame_jpg = extract_frame_jpeg(frame_bytes)
+            if frame_jpg:
+                enriched['_frame_jpg'] = frame_jpg
+        return {'status': 'ok', 'src': enriched}
     except HTTPError as exc:
         if getattr(exc, 'code', 0) in (403, 451):
             return {'status': 'geo', 'src': src}
@@ -592,6 +727,15 @@ def load_health() -> dict[str, dict]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description='Valida fontes publicas de canais ao vivo do Cine.')
+    parser.add_argument('--skip-visual', action='store_true', help='Desliga o filtro visual via Gemini Decisions API.')
+    parser.add_argument('--visual-max', type=int, default=0, help='Limite maximo de frames novos enviados ao QA visual (0 = sem limite).')
+    parser.add_argument('--no-write', action='store_true', help='Executa verificacao sem gravar arquivos de saida.')
+    args = parser.parse_args()
+
+    api_key = '' if args.skip_visual else load_gemini_api_key()
+    capture_visual = bool(api_key and FFMPEG_BIN and not args.skip_visual)
+
     selected_lines = (ROOT / 'selected-public-channels.txt').read_text(encoding='utf-8').splitlines()
     selected: dict[str, str] = {}
     compact_selected: dict[str, str] = {}
@@ -612,7 +756,7 @@ def main() -> None:
     if extra_path.is_file():
         parse_saimo_format(extra_path.read_text(encoding='utf-8'), 'extra', selected, candidates, channel_meta)
 
-    for label, fetcher, parser in [
+    for label, fetcher, parser_fn in [
         ('saimo', lambda: fetch_text(SAIMO_URL, 12.0), lambda body, org, sel, cand, meta: parse_saimo_format(body, org, sel, cand, meta)),
         ('iptv-org-br', lambda: fetch_text(IPTV_ORG_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('iptv-org-por', lambda: fetch_text(IPTV_ORG_POR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
@@ -620,7 +764,7 @@ def main() -> None:
     ]:
         try:
             body = fetcher()
-            parser(body, label, selected, candidates, channel_meta)
+            parser_fn(body, label, selected, candidates, channel_meta)
         except Exception as exc:
             print(f'Aviso: falha ao carregar {label}: {exc}')
 
@@ -638,6 +782,7 @@ def main() -> None:
                 extra_fallbacks[ck].append(src)
 
     verified_by_channel: dict[str, list[dict]] = defaultdict(list)
+    visual_bad_candidates: dict[str, list[dict]] = defaultdict(list)
     slow_candidates: dict[str, list[dict]] = defaultdict(list)
     geo_candidates: dict[str, list[dict]] = defaultdict(list)
     today_obj = date.today()
@@ -645,7 +790,7 @@ def main() -> None:
     recent_cutoff = (today_obj - timedelta(days=3)).isoformat()
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futures = [pool.submit(verify_source, src) for src in unique_candidates]
+        futures = [pool.submit(verify_source, src, capture_visual) for src in unique_candidates]
         for fut in as_completed(futures):
             out = fut.result()
             src = out['src']
@@ -668,6 +813,60 @@ def main() -> None:
             else:
                 rec['fail'] += 1
 
+    visual_checked = 0
+    visual_cached = 0
+    visual_rejected = 0
+    if capture_visual:
+        to_inspect: list[tuple[str, dict, str, bytes]] = []
+        for ck, src_list in list(verified_by_channel.items()):
+            for src in src_list:
+                sh = source_hash(src)
+                rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
+                if rec.get('visual_ok') is True and rec.get('visual_checked_at') == today_str:
+                    visual_cached += 1
+                    continue
+                frame_jpg = src.get('_frame_jpg')
+                if not frame_jpg:
+                    continue
+                if args.visual_max > 0 and len(to_inspect) >= args.visual_max:
+                    continue
+                to_inspect.append((ck, src, sh, frame_jpg))
+
+        rejected_hashes_by_channel: dict[str, set[str]] = defaultdict(set)
+        if to_inspect:
+            with ThreadPoolExecutor(max_workers=VISUAL_MAX_WORKERS) as vpool:
+                vfuts = {
+                    vpool.submit(check_frame_visual_decision, frame_jpg, api_key): (ck, src, sh)
+                    for ck, src, sh, frame_jpg in to_inspect
+                }
+                for fut in as_completed(vfuts):
+                    ck, src, sh = vfuts[fut]
+                    v_ok, v_reason, _ = fut.result()
+                    visual_checked += 1
+                    rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
+                    rec['visual_ok'] = v_ok
+                    rec['visual_checked_at'] = today_str
+                    rec['visual_reason'] = v_reason
+                    if not v_ok:
+                        visual_rejected += 1
+                        rejected_hashes_by_channel[ck].add(sh)
+                        rec['fail'] += 1
+                        rec['ok'] = max(0, int(rec.get('ok', 0)) - 1)
+                        visual_bad_candidates[ck].append(src)
+                        print(f"Visual QA REJECT [{ck}] {v_reason} -> {src['url']}")
+
+        for ck, bad_hashes in rejected_hashes_by_channel.items():
+            kept = [s for s in verified_by_channel[ck] if source_hash(s) not in bad_hashes]
+            if kept:
+                verified_by_channel[ck] = kept
+            else:
+                del verified_by_channel[ck]
+
+    for mapping in (verified_by_channel, visual_bad_candidates, slow_candidates, geo_candidates):
+        for lst in mapping.values():
+            for item in lst:
+                item.pop('_frame_jpg', None)
+
     approved_channels = len(verified_by_channel)
     if approved_channels < 20:
         raise SystemExit(f'Poucos canais aprovados ({approved_channels}); abortando para preservar arquivos atuais.')
@@ -675,9 +874,14 @@ def main() -> None:
     active_hashes = {source_hash(s) for s in unique_candidates}
     pruned_health = {k: v for k, v in health.items() if k in active_hashes or v.get('last_ok', '') >= recent_cutoff}
 
+    visual_header = (
+        f'# QA visual ({DECISION_MODEL}): verificadas={visual_checked} cache={visual_cached} rejeitadas={visual_rejected}'
+        if capture_visual else '# QA visual: skipped'
+    )
     active_lines = [
         f'# CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS ({today_str})',
         f'# {approved_channels} canais verificados (video+audio) de {len(unique_candidates)} candidatas.',
+        visual_header,
         '',
     ]
     tsv_lines = [
@@ -728,10 +932,16 @@ def main() -> None:
                 active_lines.append(f"agente: {src['agente']}")
         active_lines.append('')
 
-    (ROOT / 'canais-ativos.txt').write_text('\n'.join(active_lines).rstrip() + '\n', encoding='utf-8')
-    (ROOT / 'canais-verificados.tsv').write_text('\n'.join(tsv_lines) + '\n', encoding='utf-8')
-    (ROOT / 'canais-saude.json').write_text(json.dumps(pruned_health, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    print(f'canais_aprovados={approved_channels} fontes_aprovadas={total_approved_sources} geo_fallbacks={sum(1 for ck in channel_meta if not verified_by_channel.get(ck) and geo_candidates.get(ck))} total_testadas={len(unique_candidates)}')
+    if not args.no_write:
+        (ROOT / 'canais-ativos.txt').write_text('\n'.join(active_lines).rstrip() + '\n', encoding='utf-8')
+        (ROOT / 'canais-verificados.tsv').write_text('\n'.join(tsv_lines) + '\n', encoding='utf-8')
+        (ROOT / 'canais-saude.json').write_text(json.dumps(pruned_health, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+    visual_summary = (
+        f'visual_checked={visual_checked} visual_cached={visual_cached} visual_rejected={visual_rejected}'
+        if capture_visual else 'visual_qa=skipped'
+    )
+    print(f'canais_aprovados={approved_channels} fontes_aprovadas={total_approved_sources} geo_fallbacks={sum(1 for ck in channel_meta if not verified_by_channel.get(ck) and geo_candidates.get(ck))} total_testadas={len(unique_candidates)} {visual_summary}')
 
 
 if __name__ == '__main__':

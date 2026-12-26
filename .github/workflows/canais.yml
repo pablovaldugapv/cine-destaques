@@ -19,6 +19,8 @@ jobs:
       - name: Garantir ffprobe
         run: command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Verificar e ordenar fontes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python build_channels.py
       - name: Publicar
         run: |
