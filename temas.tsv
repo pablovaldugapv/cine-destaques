@@ -1,4 +1,4 @@
-# Fileiras temáticas (=) e sagas (@) do TMDB, gerado em 2026-12-25
+# Fileiras temáticas (=) e sagas (@) do TMDB, gerado em 2026-12-26
 =Filmes de Natal
 f	771	7.5	1990	Esqueceram de Mim	Home Alone
 f	772	6.8	1992	Esqueceram de Mim 2: Perdido em Nova York	Home Alone 2: Lost in New York
@@ -123,7 +123,7 @@ f	424694	7.9	2018	Bohemian Rhapsody	Bohemian Rhapsody
 f	318846	7.4	2015	A Grande Aposta	The Big Short
 f	503919	7.5	2019	O Farol	The Lighthouse
 =Perdidos no espaço
-f	1170608	7.4	2026	Duna: Parte Três	Dune: Part Three
+f	1170608	7.5	2026	Duna: Parte Três	Dune: Part Three
 f	438631	7.8	2021	Duna	Dune
 f	299536	8.2	2018	Vingadores: Guerra Infinita	Avengers: Infinity War
 f	687163	8.6	2026	Devoradores de Estrelas	Project Hail Mary
@@ -143,26 +143,26 @@ f	49047	7.2	2013	Gravidade	Gravity
 f	774752	7.1	2022	Guardiões da Galáxia: Especial de Festas	The Guardians of the Galaxy Holiday Special
 f	126889	6.2	2017	Alien: Covenant	Alien: Covenant
 f	13475	7.4	2009	Star Trek	Star Trek
-f	13475	7.4	2009	Star Trek	Star Trek
-f	95	6.8	1998	Armageddon	Armageddon
 f	75612	6.7	2013	Oblivion	Oblivion
+f	70981	6.6	2012	Prometheus	Prometheus
+f	95	6.8	1998	Armageddon	Armageddon
 f	1979	5.6	2007	Quarteto Fantástico e o Surfista Prateado	Fantastic Four: Rise of the Silver Surfer
+f	395992	6.5	2017	Vida	Life
 f	8077	6.4	1992	Alien 3	Alien³
 f	9016	7.6	2002	Planeta do Tesouro	Treasure Planet
-f	76757	5.5	2015	O Destino de Júpiter	Jupiter Ascending
-f	54138	7.3	2013	Além da Escuridão - Star Trek	Star Trek Into Darkness
 f	1175942	7.6	2025	Os Caras Malvados 2	The Bad Guys 2
-f	228161	6.8	2015	Cada Um na Sua Casa	Home
-f	395992	6.5	2017	Vida	Life
-f	782	7.6	1997	Gattaca: A Experiência Genética	Gattaca
-f	2164	7.0	1994	Stargate - A Chave para o Futuro da Humanidade	Stargate
 f	568	7.5	1995	Apollo 13 - Do Desastre ao Triunfo	Apollo 13
-f	848326	6.2	2023	Rebel Moon - Parte 1: A Menina do Fogo	Rebel Moon - Part One: A Child of Fire
-f	274870	7.0	2016	Passageiros	Passengers
+f	228161	6.8	2015	Cada Um na Sua Casa	Home
 f	17431	7.6	2009	Lunar	Moon
-f	667	6.6	1967	Com 007 Só Se Vive Duas Vezes	You Only Live Twice
+f	782	7.6	1997	Gattaca: A Experiência Genética	Gattaca
+f	76757	5.5	2015	O Destino de Júpiter	Jupiter Ascending
+f	2164	7.0	1994	Stargate - A Chave para o Futuro da Humanidade	Stargate
+f	54138	7.3	2013	Além da Escuridão - Star Trek	Star Trek Into Darkness
 f	274855	6.1	2017	Tempestade: Planeta em Fúria	Geostorm
-f	1116201	6.7	2026	Iron Lung: Oceano de Sangue	Iron Lung
+f	274870	7.0	2016	Passageiros	Passengers
+f	848326	6.2	2023	Rebel Moon - Parte 1: A Menina do Fogo	Rebel Moon - Part One: A Child of Fire
+f	667	6.6	1967	Com 007 Só Se Vive Duas Vezes	You Only Live Twice
+f	369972	7.0	2018	O Primeiro Homem	First Man
 =Viagem no tempo
 f	157336	8.5	2014	Interestelar	Interstellar
 f	299534	8.2	2019	Vingadores: Ultimato	Avengers: Endgame
@@ -249,43 +249,43 @@ f	968	7.9	1975	Um Dia de Cão	Dog Day Afternoon
 f	872585	8.0	2023	Oppenheimer	Oppenheimer
 f	1422041	7.8	2026	A Bola Preta	La bola negra
 f	424	8.6	1993	A Lista de Schindler	Schindler's List
+f	228150	7.5	2014	Corações de Ferro	Fury
 f	16869	8.2	2009	Bastardos Inglórios	Inglourious Basterds
 f	205596	8.0	2014	O Jogo da Imitação	The Imitation Game
-f	228150	7.5	2014	Corações de Ferro	Fury
 f	857	8.2	1998	O Resgate do Soldado Ryan	Saving Private Ryan
 f	28	8.3	1979	Apocalypse Now	Apocalypse Now
 f	530915	8.0	2019	1917	1917
-f	197	7.9	1995	Coração Valente	Braveheart
-f	190859	7.4	2014	Sniper Americano	American Sniper
 f	374720	7.5	2017	Dunkirk	Dunkirk
-f	423	8.4	2002	O Pianista	The Pianist
 f	1495	7.1	2005	Cruzada	Kingdom of Heaven
+f	190859	7.4	2014	Sniper Americano	American Sniper
+f	197	7.9	1995	Coração Valente	Braveheart
+f	423	8.4	2002	O Pianista	The Pianist
 f	324786	8.2	2016	Até o Último Homem	Hacksaw Ridge
+f	1271	7.2	2007	300	300
 f	1458300	7.3	2026	The Mosquito Bowl	The Mosquito Bowl
 f	1417	7.8	2006	O Labirinto do Fauno	El laberinto del fauno
-f	855	7.4	2001	Falcão Negro em Perigo	Black Hawk Down
-f	1318413	7.6	2026	Pressão	Pressure
-f	1271	7.2	2007	300	300
-f	799583	7.0	2024	Guerra Sem Regras	The Ministry of Ungentlemanly Warfare
-f	14574	7.8	2008	O Menino do Pijama Listrado	The Boy in the Striped Pyjamas
-f	770	7.9	1939	...E o Vento Levou	Gone with the Wind
 f	616	7.6	2003	O Último Samurai	The Last Samurai
+f	799583	7.0	2024	Guerra Sem Regras	The Ministry of Ungentlemanly Warfare
 f	600	8.1	1987	Nascido Para Matar	Full Metal Jacket
-f	1165366	7.8	2026	De Gaulle: A França Livre - Parte 1	La Bataille de Gaulle : L’Âge de fer
-f	46738	8.1	2010	Incêndios	Incendies
 f	49046	7.7	2022	Nada de Novo no Front	Im Westen nichts Neues
-f	11046	7.5	1968	O Desafio das Águias	Where Eagles Dare
-f	947	8.0	1962	Lawrence da Arábia	Lawrence of Arabia
-f	10015	6.9	1986	O Destemido Senhor da Guerra	Heartbreak Ridge
-f	281338	7.2	2017	Planeta dos Macacos: A Guerra	War for the Planet of the Apes
-f	300671	7.3	2016	13 Horas: Os Soldados Secretos de Benghazi	13 Hours: The Secret Soldiers of Benghazi
-f	935	8.1	1964	Dr. Fantástico	Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb
+f	1318413	7.6	2026	Pressão	Pressure
+f	770	7.9	1939	...E o Vento Levou	Gone with the Wind
+f	46738	8.1	2010	Incêndios	Incendies
+f	14574	7.8	2008	O Menino do Pijama Listrado	The Boy in the Striped Pyjamas
+f	855	7.4	2001	Falcão Negro em Perigo	Black Hawk Down
 f	467244	7.0	2023	Zona de Interesse	The Zone of Interest
+f	947	8.0	1962	Lawrence da Arábia	Lawrence of Arabia
+f	7555	6.7	2008	Rambo IV	Rambo
+f	1165366	7.8	2026	De Gaulle: A França Livre - Parte 1	La Bataille de Gaulle : L’Âge de fer
+f	281338	7.2	2017	Planeta dos Macacos: A Guerra	War for the Planet of the Apes
+f	10015	6.9	1986	O Destemido Senhor da Guerra	Heartbreak Ridge
+f	515001	8.0	2019	Jojo Rabbit	Jojo Rabbit
+f	11046	7.5	1968	O Desafio das Águias	Where Eagles Dare
 f	929590	6.8	2024	Guerra Civil	Civil War
-f	53182	6.1	2014	300: A Ascensão do Império	300: Rise of an Empire
-f	914	8.3	1940	O Grande Ditador	The Great Dictator
-f	676	6.9	2001	Pearl Harbor	Pearl Harbor
 f	753342	6.3	2023	Napoleão	Napoleon
+f	792	7.7	1986	Platoon	Platoon
+f	676	6.9	2001	Pearl Harbor	Pearl Harbor
+f	7446	6.7	2008	Trovão Tropical	Tropic Thunder
 =Quando o desastre chega
 f	1573	7.0	1990	Duro de Matar 2	Die Hard 2
 f	14161	5.9	2009	2012	2012
@@ -418,59 +418,59 @@ f	1083381	7.0	2026	Backrooms: Um Não-Lugar	Backrooms
 f	348	8.2	1979	Alien: O Oitavo Passageiro	Alien
 f	1400837	6.6	2026	Outra Mamãe	Other Mommy
 f	1291595	7.6	2026	Sobrenatural: Agora Entre Nós	Insidious: Out of the Further
-f	1255833	7.2	2026	Dentro da Baleia	Whalefall
 f	760104	6.7	2022	X: A Marca da Morte	X
+f	1255833	7.2	2026	Dentro da Baleia	Whalefall
 f	694	8.2	1980	O Iluminado	The Shining
-f	1233413	7.5	2025	Pecadores	Sinners
 f	1311031	8.8	2025	Demon Slayer: Kimetsu no Yaiba Castelo Infinito	劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来
+f	1233413	7.5	2025	Pecadores	Sinners
 f	927	7.2	1984	Gremlins	Gremlins
 f	419430	7.6	2017	Corra!	Get Out
 f	940721	7.6	2023	Godzilla Minus One	ゴジラ-1.0
 f	14836	8.0	2009	Coraline e o Mundo Secreto	Coraline
 f	933260	7.1	2024	A Substância	The Substance
 f	578	7.7	1975	Tubarão	Jaws
-f	138843	7.5	2013	Invocação do Mal	The Conjuring
-f	1091	8.1	1982	O Enigma de Outro Mundo	The Thing
-f	539	8.4	1960	Psicose	Psycho
 f	396535	7.7	2016	Invasão Zumbi	부산행
-f	1212763	7.5	2026	A Morte do Demônio: Em Chamas	Evil Dead Burn
-f	1078605	7.2	2025	A Hora do Mal	Weapons
-f	1062722	7.6	2025	Frankenstein	Frankenstein
-f	4232	7.4	1996	Pânico	Scream
+f	138843	7.5	2013	Invocação do Mal	The Conjuring
 f	426063	6.7	2024	Nosferatu	Nosferatu
+f	1212763	7.5	2026	A Morte do Demônio: Em Chamas	Evil Dead Burn
+f	539	8.4	1960	Psicose	Psycho
+f	1062722	7.6	2025	Frankenstein	Frankenstein
+f	1375646	8.1	2026	Zona Zero	군체
+f	1091	8.1	1982	O Enigma de Outro Mundo	The Thing
 f	530385	7.1	2019	Midsommar: O Mal Não Espera a Noite	Midsommar
 f	447332	7.4	2018	Um Lugar Silencioso	A Quiet Place
-f	1375646	8.1	2026	Zona Zero	군체
 f	1514026	6.7	2026	Buddy	Buddy
-f	1507696	6.1	2026	Apocalipse Z: Novo Mundo	Apocalipsis Z: Nuevo mundo
+f	4232	7.4	1996	Pânico	Scream
+f	1078605	7.2	2025	A Hora do Mal	Weapons
 f	287903	6.2	2015	Krampus: O Terror do Natal	Krampus
-f	44214	7.7	2010	Cisne Negro	Black Swan
-f	574475	7.0	2025	Premonição 6: Laços de Sangue	Final Destination Bloodlines
 f	493922	7.3	2018	Hereditário	Hereditary
+f	574475	7.0	2025	Premonição 6: Laços de Sangue	Final Destination Bloodlines
 f	945961	7.2	2024	Alien: Romulus	Alien: Romulus
-f	1159559	6.2	2026	Pânico 7	Scream 7
+f	44214	7.7	2010	Cisne Negro	Black Swan
+f	1272837	7.1	2026	Extermínio: O Templo dos Ossos	28 Years Later: The Bone Temple
 f	1496696	7.0	2026	O Criadouro	Breeder
+f	1198994	7.0	2026	Socorro!	Send Help
 =Noite em família
 f	771	7.5	1990	Esqueceram de Mim	Home Alone
 f	772	6.8	1992	Esqueceram de Mim 2: Perdido em Nova York	Home Alone 2: Lost in New York
-f	129	8.5	2001	A Viagem de Chihiro	千と千尋の神隠し
 f	1137888	6.5	2026	Missão Resgate de Natal	The Man with the Bag
 f	8871	6.8	2000	O Grinch	How the Grinch Stole Christmas
+f	129	8.5	2001	A Viagem de Chihiro	千と千尋の神隠し
+f	360920	6.9	2018	O Grinch	The Grinch
 f	1084244	8.2	2026	Toy Story 5	Toy Story 5
 f	5255	6.7	2004	O Expresso Polar	The Polar Express
-f	360920	6.9	2018	O Grinch	The Grinch
-f	1538497	6.5	2026	Enfeitiçadas: Bem-vindos a Hexe	Hexed
-f	1204680	8.1	2026	Coyote vs. Acme	Coyote vs. Acme
-f	1585	8.3	1946	A Felicidade Não Se Compra	It's a Wonderful Life
 f	10719	6.7	2003	Um Duende em Nova York	Elf
-f	1084242	7.6	2025	Zootopia 2	Zootopia 2
+f	1538497	6.5	2026	Enfeitiçadas: Bem-vindos a Hexe	Hexed
+f	1585	8.3	1946	A Felicidade Não Se Compra	It's a Wonderful Life
+f	1204680	8.1	2026	Coyote vs. Acme	Coyote vs. Acme
 f	508965	8.2	2019	Klaus	Klaus
+f	354912	8.2	2017	Viva: A Vida é Uma Festa	Coco
+f	1084242	7.6	2025	Zootopia 2	Zootopia 2
 f	1595124	7.5	2026	Tipo Irmãs	Steps
 f	862	8.0	1995	Toy Story: Um Mundo de Aventuras	Toy Story
-f	269149	7.8	2016	Zootopia: Essa Cidade é o Bicho	Zootopia
-f	354912	8.2	2017	Viva: A Vida é Uma Festa	Coco
 f	10681	8.1	2008	WALL·E	WALL·E
-f	1226863	8.1	2026	Super Mario Galaxy: O Filme	The Super Mario Galaxy Movie
+f	269149	7.8	2016	Zootopia: Essa Cidade é o Bicho	Zootopia
+f	9479	7.9	1993	O Estranho Mundo de Jack	The Nightmare Before Christmas
 f	109445	7.2	2013	Frozen: Uma Aventura Congelante	Frozen
 f	1226863	8.1	2026	Super Mario Galaxy: O Filme	The Super Mario Galaxy Movie
 f	808	7.8	2001	Shrek	Shrek
@@ -517,9 +517,9 @@ f	10681	8.1	2008	WALL·E	WALL·E
 f	760104	6.7	2022	X: A Marca da Morte	X
 f	269149	7.8	2016	Zootopia: Essa Cidade é o Bicho	Zootopia
 f	1255833	7.2	2026	Dentro da Baleia	Whalefall
-f	9479	7.9	1993	O Estranho Mundo de Jack	The Nightmare Before Christmas
 f	346698	6.9	2023	Barbie	Barbie
 f	389	8.6	1957	12 Homens e uma Sentença	12 Angry Men
+f	9479	7.9	1993	O Estranho Mundo de Jack	The Nightmare Before Christmas
 f	1226863	8.1	2026	Super Mario Galaxy: O Filme	The Super Mario Galaxy Movie
 f	1570488	6.9	2026	O Natal Perfeito de um Cachorro	A Dog's Perfect Christmas
 f	808	7.8	2001	Shrek	Shrek
@@ -787,38 +787,38 @@ s	107113	8.4	2021	Only Murders in the Building	Only Murders in the Building
 s	153312	8.3	2022	Tulsa King	Tulsa King
 s	79744	8.5	2018	O Novato	The Rookie
 s	4057	8.3	2005	Mentes Criminosas	Criminal Minds
-s	1871	4.4	1985	EastEnders	EastEnders
 s	764	7.4	1997	Midsomer Murders	Midsomer Murders
-s	1431	7.6	2000	CSI: Investigação Criminal	CSI: Crime Scene Investigation
-s	1911	8.2	2005	Bones	Bones
+s	1871	4.4	1985	EastEnders	EastEnders
 s	259909	8.6	2025	Dexter: Ressurreição	Dexter: Resurrection
-s	1405	8.2	2006	Dexter	Dexter
+s	1431	7.6	2000	CSI: Investigação Criminal	CSI: Crime Scene Investigation
 s	1396	9.0	2008	Breaking Bad	Breaking Bad
+s	1911	8.2	2005	Bones	Bones
+s	1405	8.2	2006	Dexter	Dexter
 s	108978	8.1	2022	Reacher	Reacher
 s	130853	7.2	2024	Bad Monkey	Bad Monkey
-s	3034	6.2	1970	Tatort	Tatort
-s	247718	8.7	2025	Terra da Máfia	MobLand
 s	2288	8.1	2005	Prison Break: Em Busca da Verdade	Prison Break
-s	46952	7.6	2013	Lista Negra	The Blacklist
+s	3034	6.2	1970	Tatort	Tatort
 s	30983	8.0	1996	Detetive Conan	名探偵コナン
 s	32692	7.8	2010	Sangue Azul	Blue Bloods
+s	247718	8.7	2025	Terra da Máfia	MobLand
+s	46952	7.6	2013	Lista Negra	The Blacklist
+s	1973	7.8	2001	24 Horas	24
+s	75219	8.2	2018	9-1-1	9-1-1
 s	1620	7.7	2002	CSI: Miami	CSI: Miami
 s	32798	7.7	2010	Havaí Cinco-0	Hawaii Five-0
-s	1973	7.8	2001	24 Horas	24
+s	67384	7.6	2016	Golias	Goliath
 s	1398	8.7	1999	Família Soprano	The Sopranos
 s	71790	8.0	2017	S.W.A.T.: Força de Intervenção	S.W.A.T.
-s	75219	8.2	2018	9-1-1	9-1-1
 s	58841	8.4	2014	Chicago P.D.: Distrito 21	Chicago P.D.
-s	1412	6.8	2012	Arqueiro	Arrow
-s	17610	7.5	2009	NCIS: Los Angeles	NCIS: Los Angeles
 s	80748	7.9	2018	FBI	FBI
-s	1419	7.9	2009	Castle	Castle
 s	4087	8.4	1993	Arquivo X	The X-Files
+s	17610	7.5	2009	NCIS: Los Angeles	NCIS: Los Angeles
+s	1419	7.9	2009	Castle	Castle
+s	1412	6.8	2012	Arqueiro	Arrow
 s	873	8.0	1971	Columbo	Columbo
-s	1411	8.1	2011	Pessoa de Interesse	Person of Interest
-s	292741	7.5	2026	Noturno	Nocturne
-s	4376	7.2	1995	JAG: Ases Invencíveis	JAG
+s	292741	7.6	2026	Noturno	Nocturne
 s	41956	7.4	2011	Morte no Paraíso	Death in Paradise
+s	790	8.2	1989	Agatha Christie's Poirot	Agatha Christie's Poirot
 =Doramas e séries coreanas
 s	33238	8.1	2010	Running Man	런닝맨
 s	93405	7.8	2021	Round 6	오징어 게임
@@ -838,6 +838,7 @@ s	96102	8.6	2020	Hospital Playlist	슬기로운 의사생활
 s	219246	8.8	2025	Se a Vida Te Der Tangerinas...	폭싹 속았수다
 s	99966	8.3	2022	All of Us Are Dead	지금 우리 학교는
 s	229891	8.4	2026	O Amor Pode Ser Traduzido?	이 사랑 통역 되나요?
+s	66330	8.4	2016	W - Dois Mundos	W(더블유)
 s	67915	8.6	2016	Goblin	쓸쓸하고 찬란하神-도깨비
 s	96648	8.2	2020	Sweet Home	스위트홈
 s	94796	8.5	2019	Pousando no Amor	사랑의 불시착
@@ -850,17 +851,17 @@ s	99489	8.3	2020	A Cobertura	펜트하우스
 s	215072	8.5	2024	Uma Loja Para Assassinos	킬러들의 쇼핑몰
 s	79434	8.3	2018	O Que Houve com a Secretária Kim?	김비서가 왜 그럴까
 s	136283	8.5	2022	A Lição	더 글로리
-s	66330	8.4	2016	W - Dois Mundos	W(더블유)
-s	214582	7.6	2023	O Jogo do Diabo	데블스 플랜
+s	214582	7.7	2023	O Jogo do Diabo	데블스 플랜
 s	96777	7.6	2021	O Mar da Tranquilidade	고요의 바다
 s	67018	7.5	2016	A Lenda do Mar Azul	푸른 바다의 전설
 s	197067	8.5	2022	Uma Advogada Extraordinária	이상한 변호사 우영우
 s	289517	7.6	2026	Um Trabalho do Inferno	꿀알바
 s	291496	8.7	2026	Um Grude de Amor	이런 엿같은 사랑
 s	39346	7.5	2011	City Hunter	시티헌터
+s	76662	8.5	2018	Meu Companheiro	나의 아저씨
 s	215720	8.4	2024	Rainha das Lágrimas	눈물의 여왕
-s	93846	8.2	2020	O Rei Eterno	더 킹 : 영원의 군주
 =Ação e aventura em série
+s	224377	7.4	2026	Harry Potter	Harry Potter
 s	65733	8.1	2005	Doraemon: O Gato do Futuro	ドラえもん
 s	1399	8.5	2011	Game of Thrones	Game of Thrones
 s	2661	6.4	1971	Kamen Rider	仮面ライダー
@@ -885,10 +886,10 @@ s	57911	7.7	1979	Doraemon	ドラえもん
 s	902	8.3	2000	Yu-Gi-Oh!	遊☆戯☆王デュエルモンスターズ
 s	60625	8.7	2013	Rick e Morty	Rick and Morty
 s	4607	8.0	2004	Lost	Lost
+s	32798	7.7	2010	Havaí Cinco-0	Hawaii Five-0
 s	209867	8.8	2023	Frieren e a Jornada para o Além	葬送のフリーレン
 s	71790	8.0	2017	S.W.A.T.: Força de Intervenção	S.W.A.T.
 s	1402	8.1	2010	The Walking Dead	The Walking Dead
-s	32798	7.7	2010	Havaí Cinco-0	Hawaii Five-0
 s	46260	8.4	2002	Naruto	ナルト
 s	31910	8.5	2007	Naruto Shippuden	ナルト 疾風伝
 s	80748	7.9	2018	FBI	FBI
@@ -900,7 +901,6 @@ s	12971	8.4	1989	Dragon Ball Z	ドラゴンボールゼット
 s	76479	8.4	2019	The Boys	The Boys
 s	57706	8.6	1989	Ranma ½	らんま1/2
 s	46298	8.7	2011	Hunter x Hunter	HUNTER×HUNTER
-s	1855	7.8	1995	Jornada nas Estrelas: Voyager	Star Trek: Voyager
 =Ficção científica e fantasia
 s	65733	8.1	2005	Doraemon: O Gato do Futuro	ドラえもん
 s	1399	8.5	2011	Game of Thrones	Game of Thrones
@@ -922,6 +922,7 @@ s	45140	6.4	2013	Os Jovens Titãs em Ação!	Teen Titans Go!
 s	57911	7.7	1979	Doraemon	ドラえもん
 s	60625	8.7	2013	Rick e Morty	Rick and Morty
 s	60735	7.7	2014	Flash	The Flash
+s	60735	7.7	2014	Flash	The Flash
 s	209867	8.8	2023	Frieren e a Jornada para o Além	葬送のフリーレン
 s	1402	8.1	2010	The Walking Dead	The Walking Dead
 s	46260	8.4	2002	Naruto	ナルト
@@ -941,7 +942,6 @@ s	76479	8.4	2019	The Boys	The Boys
 s	1705	8.1	2008	Fronteiras	Fringe
 s	57706	8.6	1989	Ranma ½	らんま1/2
 s	46298	8.7	2011	Hunter x Hunter	HUNTER×HUNTER
-s	1855	7.8	1995	Jornada nas Estrelas: Voyager	Star Trek: Voyager
 =Mistério e suspense
 s	2734	8.0	1999	Lei & Ordem: Unidade de Vítimas Especiais	Law & Order: Special Victims Unit
 s	5920	8.4	2008	O Mentalista	The Mentalist
@@ -967,7 +967,7 @@ s	17610	7.5	2009	NCIS: Los Angeles	NCIS: Los Angeles
 s	655	8.4	1987	Jornada nas Estrelas: A Nova Geração	Star Trek: The Next Generation
 s	1705	8.1	2008	Fronteiras	Fringe
 s	873	8.0	1971	Columbo	Columbo
-s	292741	7.5	2026	Noturno	Nocturne
+s	292741	7.6	2026	Noturno	Nocturne
 s	41956	7.4	2011	Morte no Paraíso	Death in Paradise
 s	790	8.2	1989	Agatha Christie's Poirot	Agatha Christie's Poirot
 s	95480	8.1	2022	Slow Horses	Slow Horses
@@ -976,17 +976,17 @@ s	65942	8.1	2016	Re:Zero - Começando uma Vida em Outro Mundo	Re:ゼロから始
 s	46195	8.1	2009	Monogatari	化物語
 s	1411	8.1	2011	Pessoa de Interesse	Person of Interest
 s	1695	7.9	2002	Monk: Um Detetive Diferente	Monk
-s	40075	8.6	2012	Gravity Falls: Um Verão de Mistérios	Gravity Falls
 s	1920	8.3	1990	Twin Peaks	Twin Peaks
 s	1415	7.6	2012	Elementaríssimo	Elementary
 s	4177	7.7	1957	Perry Mason	Perry Mason
 s	117488	7.4	2021	Yellowjackets	Yellowjackets
 s	69050	8.4	2017	Riverdale	Riverdale
 s	93405	7.8	2021	Round 6	오징어 게임
+s	12786	7.7	2008	Mistérios do Detetive Murdoch	Murdoch Mysteries
 =Comédias para maratonar
 s	107113	8.4	2021	Only Murders in the Building	Only Murders in the Building
-s	153312	8.3	2022	Tulsa King	Tulsa King
 s	79744	8.5	2018	O Novato	The Rookie
+s	153312	8.3	2022	Tulsa King	Tulsa King
 s	65701	6.9	2012	Good Mythical Morning	Good Mythical Morning
 s	2316	8.6	2005	The Office	The Office
 s	1668	8.4	1994	Friends	Friends
@@ -1052,8 +1052,8 @@ s	62914	8.6	2015	Merlí	Merlí
 s	2098	8.6	1992	Batman: A Série Animada	Batman: The Animated Series
 s	135157	8.6	2022	Alquimia das Almas	환혼
 s	46896	8.6	2013	Os Originais	The Originals
-s	61663	8.6	2014	Your lie in April	四月は君の嘘
 s	259909	8.6	2025	Dexter: Ressurreição	Dexter: Resurrection
+s	61663	8.6	2014	Your lie in April	四月は君の嘘
 s	890	8.6	1995	Neon Genesis Evangelion	新世紀エヴァンゲリオン
 s	1408	8.6	2004	Dr. House	House
 s	124834	8.6	2022	Heartstopper	Heartstopper
@@ -1167,12 +1167,12 @@ s	2122	7.4	1997	O Rei do Pedaço	King of the Hill
 s	38693	8.0	2012	Ninjago: Mestres do Spinjitzu	Ninjago: Masters of Spinjitzu
 s	3022	7.6	1991	Rugrats: Os Anjinhos	Rugrats
 s	4194	8.5	2008	Star Wars: The Clone Wars	Star Wars: The Clone Wars
-s	40075	8.6	2012	Gravity Falls: Um Verão de Mistérios	Gravity Falls
 s	4630	7.5	2001	Os Padrinhos Mágicos	The Fairly OddParents
 s	33765	8.2	2010	My Little Pony:  A Amizade é Mágica	My Little Pony: Friendship Is Magic
 s	68073	7.8	2016	The Loud House	The Loud House
 s	2304	6.8	1984	Thomas e Seus Amigos	Thomas & Friends
 s	656	7.2	2006	George, O Curioso	Curious George
+s	40075	8.6	2012	Gravity Falls: Um Verão de Mistérios	Gravity Falls
 s	82728	8.6	2018	Bluey	Bluey
 s	65763	7.1	2015	New Looney Tunes	New Looney Tunes
 s	33217	8.4	2010	Justiça Jovem	Young Justice
@@ -1240,13 +1240,13 @@ s	71728	8.0	2017	Jovem Sheldon	Young Sheldon
 s	85077	8.9	2019	The Chosen: Os Escolhidos	The Chosen
 s	38693	8.0	2012	Ninjago: Mestres do Spinjitzu	Ninjago: Masters of Spinjitzu
 s	3022	7.6	1991	Rugrats: Os Anjinhos	Rugrats
-s	40075	8.6	2012	Gravity Falls: Um Verão de Mistérios	Gravity Falls
 s	1018	7.5	1959	Bonanza	Bonanza
 s	68073	7.8	2016	The Loud House	The Loud House
 s	106	7.6	1960	The Andy Griffith Show	The Andy Griffith Show
 s	103540	7.3	2023	Percy Jackson e os Olimpianos	Percy Jackson and the Olympians
 s	2625	7.1	1993	Diagnosis: Murder	Diagnosis: Murder
 s	656	7.2	2006	George, O Curioso	Curious George
+s	40075	8.6	2012	Gravity Falls: Um Verão de Mistérios	Gravity Falls
 s	82728	8.6	2018	Bluey	Bluey
 s	2352	8.0	1993	The Nanny	The Nanny
 s	52	7.9	1998	De Volta aos Anos 70	That '70s Show
@@ -1258,6 +1258,7 @@ s	82	8.0	1993	Animaniacs	Animaniacs
 s	4482	7.8	1964	A Feiticeira	Bewitched
 s	14929	8.3	2007	Heartland	Heartland
 s	1759	7.0	1984	The Cosby Show	The Cosby Show
+s	12536	7.9	2004	Yu-Gi-Oh! GX	遊戯王デュエルモンスターズＧＸ
 s	61175	8.4	2013	Steven Universo	Steven Universe
 s	2530	6.9	2002	Mr. Bean: A Série Animada	Mr. Bean: The Animated Series
 s	67667	8.3	2016	Beyblade Burst	ベイブレードバースト
@@ -1269,7 +1270,6 @@ s	61923	8.4	2015	Star vs. As Forças do Mal	Star vs. the Forces of Evil
 s	2685	6.8	1989	Family Matters	Family Matters
 s	102321	7.8	2020	Looney Tunes Cartoons	Looney Tunes Cartoons
 s	1930	6.9	1962	A Família Buscapé	The Beverly Hillbillies
-s	155	7.5	1996	Uma Família de Outro Mundo	3rd Rock from the Sun
 =Séries de época e guerra
 s	44217	8.1	2013	Vikings	Vikings
 s	113962	8.3	2023	Lioness	Lioness
