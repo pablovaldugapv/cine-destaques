@@ -34,7 +34,7 @@ fourteen_months = (today - timedelta(days=420)).isoformat()
 SKIP_TV_GENRES = {10763, 10764, 10766, 10767}
 
 
-def append_unique(target, seen, kind, item, min_votes=0):
+def append_unique(target, seen, kind, item, min_votes=0, min_date=''):
     if not item or item.get('adult'):
         return
     tmdb_id = item.get('id')
@@ -44,16 +44,19 @@ def append_unique(target, seen, kind, item, min_votes=0):
         return
     if int(item.get('vote_count') or 0) < min_votes:
         return
+    raw_date = (item.get('release_date') if kind == 'f' else item.get('first_air_date')) or ''
+    if min_date and (not raw_date or raw_date[:10] < min_date):
+        return
     key = (kind, tmdb_id)
     if key in seen:
         return
     seen.add(key)
     rating = max(float(item.get('vote_average') or 0), 0.1)
     if kind == 'f':
-        year = (item.get('release_date') or '')[:4]
+        year = raw_date[:4]
         title, original = item.get('title'), item.get('original_title')
     else:
-        year = (item.get('first_air_date') or '')[:4]
+        year = raw_date[:4]
         title, original = item.get('name'), item.get('original_name')
     target.append((kind, tmdb_id, rating, year, title, original))
 
@@ -98,7 +101,7 @@ lines += [f'{kind}\t{tmdb}\t{rating:.1f}\t{year}\t{clean(title)}\t{clean(origina
 output.write_text('\n'.join(lines) + '\n', encoding='utf8')
 print(f'{len(rows)} títulos em {output.name}.')
 
-# novos.tsv: Em cartaz/no ar + Lançamentos 0-6m por popularidade + 6-14m (alta presença em VOD).
+# novos.tsv: Em cartaz/no ar (sem reexibições antigas) + Lançamentos 0-6m por popularidade + 6-14m (alta presença em VOD).
 sorted_recent = []
 seen_recent = set()
 for page in range(1, 4):
@@ -106,7 +109,7 @@ for page in range(1, 4):
     shows = get('/tv/on_the_air', page=page).get('results') or []
     for i in range(max(len(movies), len(shows))):
         if i < len(movies):
-            append_unique(sorted_recent, seen_recent, 'f', movies[i], min_votes=10)
+            append_unique(sorted_recent, seen_recent, 'f', movies[i], min_votes=10, min_date=fourteen_months)
         if i < len(shows):
             append_unique(sorted_recent, seen_recent, 's', shows[i], min_votes=10)
 
