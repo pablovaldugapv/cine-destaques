@@ -29,7 +29,7 @@ REQUEST_TIMEOUT = 4.5
 FFPROBE_BIN = shutil.which('ffprobe')
 FFMPEG_BIN = shutil.which('ffmpeg')
 MAX_WORKERS = 20
-VISUAL_MAX_WORKERS = 8
+VISUAL_MAX_WORKERS = 2
 MAX_SOURCES_PER_CHANNEL = 10
 DECISIONS_URL = 'https://generativelanguage.googleapis.com/v1beta/decisions'
 DECISION_MODEL = 'gemini-decision-2'
@@ -425,8 +425,16 @@ def check_frame_visual_decision(frame_jpg: bytes, api_key: str) -> tuple[bool, s
         method='POST',
     )
     try:
-        with urlopen(req, timeout=15, context=SSL_CTX) as resp:
-            body = resp.read(256 * 1024)
+        for attempt in range(2):
+            try:
+                with urlopen(req, timeout=20, context=SSL_CTX) as resp:
+                    body = resp.read(256 * 1024)
+                break
+            except HTTPError as he:
+                if he.code in (429, 500, 502, 503, 504) and attempt == 0:
+                    time.sleep(2.5)
+                    continue
+                return True, f'api_error_http_{he.code}', 0.0
         parsed = json.loads(body.decode('utf-8', errors='replace') or '{}')
         answers = parsed.get('answers') or {}
         worst_id = 'ok'
@@ -439,8 +447,8 @@ def check_frame_visual_decision(frame_jpg: bytes, api_key: str) -> tuple[bool, s
             if prob >= VISUAL_REJECT_THRESHOLD:
                 return False, f'{qid}:{prob:.2f}', prob
         return True, f'ok:{worst_prob:.2f}', worst_prob
-    except Exception:
-        return True, 'api_error_skip', 0.0
+    except Exception as exc:
+        return True, f'api_error_{type(exc).__name__}', 0.0
 
 
 def probe_streams_with_ffprobe(payload: bytes) -> tuple[bool, int]:
@@ -822,7 +830,7 @@ def main() -> None:
             for src in src_list:
                 sh = source_hash(src)
                 rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
-                if rec.get('visual_ok') is True and rec.get('visual_checked_at') == today_str:
+                if rec.get('visual_ok') is True and rec.get('visual_checked_at') == today_str and not str(rec.get('visual_reason', '')).startswith('api_error'):
                     visual_cached += 1
                     continue
                 frame_jpg = src.get('_frame_jpg')
@@ -844,9 +852,13 @@ def main() -> None:
                     v_ok, v_reason, _ = fut.result()
                     visual_checked += 1
                     rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
+                    rec['visual_reason'] = v_reason
+                    if v_reason.startswith('api_error'):
+                        rec.pop('visual_checked_at', None)
+                        rec.pop('visual_ok', None)
+                        continue
                     rec['visual_ok'] = v_ok
                     rec['visual_checked_at'] = today_str
-                    rec['visual_reason'] = v_reason
                     if not v_ok:
                         visual_rejected += 1
                         rejected_hashes_by_channel[ck].add(sh)
