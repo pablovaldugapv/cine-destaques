@@ -27,48 +27,115 @@ def get(path, **params):
 def clean(text): return re.sub(r'[\t\r\n]+', ' ', text or '').strip()
 
 
-today = date.today(); year_ago = (today - timedelta(days=365)).isoformat()
-rows = []
-for page in range(1, 6):
-    # Filmes lançados nos últimos 12 meses; o mínimo de votos evita notas altas com poucas avaliações.
-    for movie in get('/discover/movie', sort_by='vote_average.desc', include_adult='false', page=page,
-                     **{'vote_count.gte': 150, 'primary_release_date.gte': year_ago, 'primary_release_date.lte': today.isoformat()})['results']:
-        rows.append(('f', movie['id'], movie['vote_average'], (movie.get('release_date') or '')[:4], movie.get('title'), movie.get('original_title')))
-    # Séries com episódios no último ano, sem jornais, reality, novelas e talk shows.
-    for show in get('/discover/tv', sort_by='vote_average.desc', page=page, without_genres='10763,10764,10766,10767',
-                    **{'vote_count.gte': 150, 'air_date.gte': year_ago, 'air_date.lte': today.isoformat()})['results']:
-        rows.append(('s', show['id'], show['vote_average'], (show.get('first_air_date') or '')[:4], show.get('name'), show.get('original_name')))
+today = date.today()
+year_ago = (today - timedelta(days=365)).isoformat()
+half_year = (today - timedelta(days=180)).isoformat()
+fourteen_months = (today - timedelta(days=420)).isoformat()
+SKIP_TV_GENRES = {10763, 10764, 10766, 10767}
 
-rows.sort(key=lambda row: -row[2])
-lines = ['# Lançamentos mais bem avaliados no TMDB, gerado em ' + today.isoformat(),
+
+def append_unique(target, seen, kind, item, min_votes=0):
+    if not item or item.get('adult'):
+        return
+    tmdb_id = item.get('id')
+    if not tmdb_id:
+        return
+    if kind == 's' and any(g in SKIP_TV_GENRES for g in (item.get('genre_ids') or [])):
+        return
+    if int(item.get('vote_count') or 0) < min_votes:
+        return
+    key = (kind, tmdb_id)
+    if key in seen:
+        return
+    seen.add(key)
+    rating = max(float(item.get('vote_average') or 0), 0.1)
+    if kind == 'f':
+        year = (item.get('release_date') or '')[:4]
+        title, original = item.get('title'), item.get('original_title')
+    else:
+        year = (item.get('first_air_date') or '')[:4]
+        title, original = item.get('name'), item.get('original_name')
+    target.append((kind, tmdb_id, rating, year, title, original))
+
+
+# destaques.tsv: Em alta na semana (Trending real) + Populares recentes + Complemento bem avaliado.
+rows = []
+seen_rows = set()
+for page in range(1, 6):
+    movies = get('/trending/movie/week', page=page).get('results') or []
+    shows = get('/trending/tv/week', page=page).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(rows, seen_rows, 'f', movies[i], min_votes=15)
+        if i < len(shows):
+            append_unique(rows, seen_rows, 's', shows[i], min_votes=15)
+
+for page in range(1, 6):
+    movies = get('/discover/movie', sort_by='popularity.desc', include_adult='false', page=page,
+                 **{'vote_count.gte': 50, 'primary_release_date.gte': year_ago, 'primary_release_date.lte': today.isoformat()}).get('results') or []
+    shows = get('/discover/tv', sort_by='popularity.desc', page=page, without_genres='10763,10764,10766,10767',
+                **{'vote_count.gte': 40, 'air_date.gte': year_ago, 'air_date.lte': today.isoformat()}).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(rows, seen_rows, 'f', movies[i], min_votes=50)
+        if i < len(shows):
+            append_unique(rows, seen_rows, 's', shows[i], min_votes=40)
+
+for page in range(1, 4):
+    movies = get('/discover/movie', sort_by='vote_average.desc', include_adult='false', page=page,
+                 **{'vote_count.gte': 150, 'primary_release_date.gte': year_ago, 'primary_release_date.lte': today.isoformat()}).get('results') or []
+    shows = get('/discover/tv', sort_by='vote_average.desc', page=page, without_genres='10763,10764,10766,10767',
+                **{'vote_count.gte': 150, 'air_date.gte': year_ago, 'air_date.lte': today.isoformat()}).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(rows, seen_rows, 'f', movies[i], min_votes=150)
+        if i < len(shows):
+            append_unique(rows, seen_rows, 's', shows[i], min_votes=150)
+
+lines = ['# Em alta na semana e populares recentes no TMDB, gerado em ' + today.isoformat(),
          '# tipo\tid\tnota\tano\ttítulo\ttítulo original']
 lines += [f'{kind}\t{tmdb}\t{rating:.1f}\t{year}\t{clean(title)}\t{clean(original)}' for kind, tmdb, rating, year, title, original in rows]
 output.write_text('\n'.join(lines) + '\n', encoding='utf8')
 print(f'{len(rows)} títulos em {output.name}.')
 
-half_year = (today - timedelta(days=180)).isoformat()
-recent_rows = {}
-for page in range(1, 6):
-    for movie in get('/discover/movie', sort_by='primary_release_date.desc', include_adult='false', page=page,
-                     **{'vote_count.gte': 20, 'primary_release_date.gte': half_year, 'primary_release_date.lte': today.isoformat()})['results']:
-        full_date = (movie.get('release_date') or '')[:10]
-        rating = max(float(movie.get('vote_average') or 0), 0.1)
-        key = ('f', movie['id'])
-        if key not in recent_rows:
-            recent_rows[key] = ('f', movie['id'], rating, full_date[:4], movie.get('title'), movie.get('original_title'), full_date)
-    for show in get('/discover/tv', sort_by='first_air_date.desc', page=page, without_genres='10763,10764,10766,10767',
-                    **{'vote_count.gte': 15, 'first_air_date.gte': half_year, 'first_air_date.lte': today.isoformat()})['results']:
-        full_date = (show.get('first_air_date') or '')[:10]
-        rating = max(float(show.get('vote_average') or 0), 0.1)
-        key = ('s', show['id'])
-        if key not in recent_rows:
-            recent_rows[key] = ('s', show['id'], rating, full_date[:4], show.get('name'), show.get('original_name'), full_date)
+# novos.tsv: Em cartaz/no ar + Lançamentos 0-6m por popularidade + 6-14m (alta presença em VOD).
+sorted_recent = []
+seen_recent = set()
+for page in range(1, 4):
+    movies = get('/movie/now_playing', region='BR', page=page).get('results') or []
+    shows = get('/tv/on_the_air', page=page).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(sorted_recent, seen_recent, 'f', movies[i], min_votes=10)
+        if i < len(shows):
+            append_unique(sorted_recent, seen_recent, 's', shows[i], min_votes=10)
 
-sorted_recent = sorted(recent_rows.values(), key=lambda row: (row[6], row[2]), reverse=True)
-recent_lines = ['# Lançamentos mais recentes no TMDB, gerado em ' + today.isoformat(),
+for page in range(1, 7):
+    movies = get('/discover/movie', sort_by='popularity.desc', include_adult='false', page=page,
+                 **{'vote_count.gte': 25, 'primary_release_date.gte': half_year, 'primary_release_date.lte': today.isoformat()}).get('results') or []
+    shows = get('/discover/tv', sort_by='popularity.desc', page=page, without_genres='10763,10764,10766,10767',
+                **{'vote_count.gte': 15, 'first_air_date.gte': half_year, 'first_air_date.lte': today.isoformat()}).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(sorted_recent, seen_recent, 'f', movies[i], min_votes=25)
+        if i < len(shows):
+            append_unique(sorted_recent, seen_recent, 's', shows[i], min_votes=15)
+
+for page in range(1, 6):
+    movies = get('/discover/movie', sort_by='popularity.desc', include_adult='false', page=page,
+                 **{'vote_count.gte': 50, 'primary_release_date.gte': fourteen_months, 'primary_release_date.lte': half_year}).get('results') or []
+    shows = get('/discover/tv', sort_by='popularity.desc', page=page, without_genres='10763,10764,10766,10767',
+                **{'vote_count.gte': 30, 'first_air_date.gte': fourteen_months, 'first_air_date.lte': half_year}).get('results') or []
+    for i in range(max(len(movies), len(shows))):
+        if i < len(movies):
+            append_unique(sorted_recent, seen_recent, 'f', movies[i], min_votes=50)
+        if i < len(shows):
+            append_unique(sorted_recent, seen_recent, 's', shows[i], min_votes=30)
+
+recent_lines = ['# Em cartaz, no ar e lançamentos populares no TMDB, gerado em ' + today.isoformat(),
                 '# tipo\tid\tnota\tano\ttítulo\ttítulo original']
 recent_lines += [f'{kind}\t{tmdb}\t{rating:.1f}\t{year}\t{clean(title)}\t{clean(original)}'
-                 for kind, tmdb, rating, year, title, original, _ in sorted_recent]
+                 for kind, tmdb, rating, year, title, original in sorted_recent]
 (output.parent / 'novos.tsv').write_text('\n'.join(recent_lines) + '\n', encoding='utf8')
 print(f'{len(sorted_recent)} títulos em novos.tsv.')
 
