@@ -209,3 +209,23 @@ channel:woohoo
 channel:globo pr
 channel:band pr
 channel:cazetv
+channel:pluto tv cine sucessos
+channel:pluto tv filmes acao
+channel:pluto tv cine comedia
+channel:pluto tv cine terror
+channel:pluto tv cine drama
+channel:pluto tv ficcao cientifica
+channel:pluto tv esportes
+channel:pluto tv anime acao
+channel:naruto
+channel:one piece
+channel:death note
+channel:todo mundo odeia o chris
+channel:the walking dead by amc
+channel:mtv pluto tv
+channel:comedy central pluto tv
+channel:turma da monica
+channel:ufc
+channel:times brasil cnbc
+channel:euronews portugues
+channel:bm&c news

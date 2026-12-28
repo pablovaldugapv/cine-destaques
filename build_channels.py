@@ -24,6 +24,7 @@ SAIMO_URL = 'https://canais-saimo.pages.dev/catalogo.txt'
 IPTV_ORG_BR_URL = 'https://iptv-org.github.io/iptv/countries/br.m3u'
 IPTV_ORG_POR_URL = 'https://iptv-org.github.io/iptv/languages/por.m3u'
 FREE_TV_BR_URL = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8'
+PLUTO_TV_BR_URL = 'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_br.m3u'
 DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 REQUEST_TIMEOUT = 4.5
 FFPROBE_BIN = shutil.which('ffprobe')
@@ -88,6 +89,10 @@ ALIASES = {
     'caze tv': 'cazetv',
     'cazetv': 'cazetv',
     'mtv biggest pop br': 'mtv biggest pop',
+    'pluto tv record news': 'record news',
+    'bm&c news': 'bm&c news',
+    'times brasil | cnbc': 'times brasil cnbc',
+    'euronews portugues': 'euronews portugues',
     'disney plus 1': 'disney+ 01',
     'disney plus 2': 'disney+ 02',
     'paramount plus 1': 'paramount+ (jogo 1)',
@@ -317,7 +322,7 @@ def parse_m3u_format(text: str, origin: str, selected: dict[str, str], compact_s
             pending_ua = ''
 
 
-def http_get_bytes(url: str, referer: str, ua: str, max_bytes: int, extra_headers: dict | None = None) -> tuple[int, str, bytes]:
+def http_get_bytes_final(url: str, referer: str, ua: str, max_bytes: int, extra_headers: dict | None = None) -> tuple[int, str, str, bytes]:
     headers = {'User-Agent': ua or DEFAULT_UA, 'Accept': '*/*', 'Connection': 'close'}
     if referer:
         headers['Referer'] = referer
@@ -327,8 +332,14 @@ def http_get_bytes(url: str, referer: str, ua: str, max_bytes: int, extra_header
     with urlopen(req, timeout=REQUEST_TIMEOUT, context=SSL_CTX) as resp:
         code = getattr(resp, 'status', 200)
         ctype = (resp.headers.get('Content-Type') or '').lower()
+        final_url = resp.geturl() or url
         data = resp.read(max_bytes)
-        return code, ctype, data
+        return code, ctype, final_url, data
+
+
+def http_get_bytes(url: str, referer: str, ua: str, max_bytes: int, extra_headers: dict | None = None) -> tuple[int, str, bytes]:
+    code, ctype, _, data = http_get_bytes_final(url, referer, ua, max_bytes, extra_headers)
+    return code, ctype, data
 
 
 def is_html_payload(ctype: str, data: bytes) -> bool:
@@ -521,6 +532,40 @@ def extract_hls_segments(playlist_text: str, base_url: str) -> tuple[str | None,
     return init_url, [u for u, _ in items]
 
 
+def extract_hls_aes128_key(playlist_text: str, base_url: str) -> str | None:
+    for raw in playlist_text.splitlines():
+        line = raw.strip()
+        if line.startswith('#EXT-X-KEY:') and 'METHOD=AES-128' in line.upper():
+            m = re.search(r'URI="([^"]+)"', line)
+            if m:
+                return urljoin(base_url, m.group(1))
+    return None
+
+
+def extract_frame_from_hls_url(url: str) -> bytes | None:
+    if not FFMPEG_BIN or not url:
+        return None
+    try:
+        proc = subprocess.run(
+            [
+                FFMPEG_BIN, '-v', 'error', '-allowed_extensions', 'ALL',
+                '-i', url,
+                '-frames:v', '1',
+                '-vf', "scale='min(640,iw)':-2",
+                '-q:v', '6',
+                '-f', 'image2pipe', '-vcodec', 'mjpeg', 'pipe:1',
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=10,
+        )
+        if proc.returncode == 0 and proc.stdout and len(proc.stdout) >= 500:
+            return proc.stdout
+    except Exception:
+        pass
+    return None
+
+
 def verify_source(src: dict, capture_frame: bool = False) -> dict:
     """Retorna resultado com status: 'ok', 'slow', 'geo' (bloqueio/timeout recuperavel) ou 'dead'."""
     url = src['url']
@@ -530,7 +575,7 @@ def verify_source(src: dict, capture_frame: bool = False) -> dict:
     mbps = 0.0
     speed_ratio = 0.0
     try:
-        code, ctype, data = http_get_bytes(url, referer, ua, 524288)
+        code, ctype, final_url, data = http_get_bytes_final(url, referer, ua, 524288)
         if code in (403, 451):
             return {'status': 'geo', 'src': src}
         if code not in (200, 206) or not data or is_html_payload(ctype, data):
@@ -538,19 +583,19 @@ def verify_source(src: dict, capture_frame: bool = False) -> dict:
         measured_height = infer_height(src.get('nome', '') + ' ' + src.get('qualidade', ''))
         text = data.decode('utf-8', errors='ignore') if b'#EXTM3U' in data[:512] else ''
         if text:
-            media_url = url
+            media_url = final_url
             media_text = text
             if '#EXT-X-STREAM-INF:' in text:
-                var_url, var_h = parse_hls_variant(text, url)
+                var_url, var_h = parse_hls_variant(text, final_url)
                 if not var_url:
                     return {'status': 'dead', 'src': src}
                 measured_height = max(measured_height, var_h)
-                code2, ctype2, data2 = http_get_bytes(var_url, referer, ua, 524288)
+                code2, ctype2, final_url2, data2 = http_get_bytes_final(var_url, referer, ua, 524288)
                 if code2 in (403, 451):
                     return {'status': 'geo', 'src': src}
                 if code2 not in (200, 206) or not data2 or is_html_payload(ctype2, data2):
                     return {'status': 'dead', 'src': src}
-                media_url = var_url
+                media_url = final_url2
                 media_text = data2.decode('utf-8', errors='ignore')
                 if '#EXTM3U' not in media_text[:512]:
                     return {'status': 'dead', 'src': src}
@@ -582,6 +627,31 @@ def verify_source(src: dict, capture_frame: bool = False) -> dict:
                     pass
 
             probe_payload = init_bytes + sdata
+            aes_key_url = extract_hls_aes128_key(media_text, media_url)
+            if aes_key_url and valid_http_url(aes_key_url):
+                kc, _, kdata = http_get_bytes(aes_key_url, referer, ua, 64)
+                if kc in (403, 451):
+                    return {'status': 'geo', 'src': src}
+                if kc not in (200, 206) or len(kdata) != 16:
+                    return {'status': 'dead', 'src': src}
+                t_dl = time.monotonic()
+                sc_full, _, sdata_full = http_get_bytes(seg1, referer, ua, 2_621_440)
+                dl_sec = max(time.monotonic() - t_dl, 0.01)
+                if sc_full not in (200, 206) or len(sdata_full) < 4096:
+                    return {'status': 'dead', 'src': src}
+                mbps = (len(sdata_full) * 8 / 1_000_000) / dl_sec
+                speed_ratio = (dur1 / dl_sec) if dur1 > 0 else 0.0
+                if capture_frame and not src.get('_frame_jpg'):
+                    frame_jpg = extract_frame_from_hls_url(media_url)
+                    if frame_jpg:
+                        src['_frame_jpg'] = frame_jpg
+                latency_ms = int((time.monotonic() - t0) * 1000)
+                src['height'] = measured_height or 720
+                src['latency_ms'] = latency_ms
+                src['mbps'] = round(mbps, 2)
+                src['speed_ratio'] = round(speed_ratio, 2)
+                src['host'] = (urlparse(url).hostname or '').lower()
+                return {'status': 'ok' if (speed_ratio >= 1.2 or mbps >= 1.5) else 'slow', 'src': src}
             if not is_valid_media_bytes(probe_payload):
                 return {'status': 'dead', 'src': src}
             probe_ok, ff_height = probe_streams_with_ffprobe(probe_payload)
@@ -769,6 +839,7 @@ def main() -> None:
         ('iptv-org-br', lambda: fetch_text(IPTV_ORG_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('iptv-org-por', lambda: fetch_text(IPTV_ORG_POR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('free-tv', lambda: fetch_text(FREE_TV_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('pluto-br', lambda: fetch_text(PLUTO_TV_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
     ]:
         try:
             body = fetcher()
