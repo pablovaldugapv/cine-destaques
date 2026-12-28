@@ -25,6 +25,9 @@ IPTV_ORG_BR_URL = 'https://iptv-org.github.io/iptv/countries/br.m3u'
 IPTV_ORG_POR_URL = 'https://iptv-org.github.io/iptv/languages/por.m3u'
 FREE_TV_BR_URL = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8'
 PLUTO_TV_BR_URL = 'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_br.m3u'
+IPTV_ORG_PLUTO_BR_URL = 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br_pluto.m3u'
+LG_CHANNELS_BR_URL = 'https://www.apsattv.com/brlg.m3u'
+SAMSUNG_TV_PLUS_BR_URL = 'https://www.apsattv.com/ssungbra.m3u'
 DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 REQUEST_TIMEOUT = 4.5
 FFPROBE_BIN = shutil.which('ffprobe')
@@ -93,6 +96,39 @@ ALIASES = {
     'bm&c news': 'bm&c news',
     'times brasil | cnbc': 'times brasil cnbc',
     'euronews portugues': 'euronews portugues',
+    'bandeirantes': 'band',
+    'cnn money': 'cnn brasil money',
+    'radio bandnews fm': 'band news',
+    'bandnews fm': 'band news',
+    'times brasil': 'times brasil cnbc',
+    'veja+': 'veja mais',
+    'nsports fast': 'n sports',
+    'nsports': 'n sports',
+    'canal goat': 'canal goat (jogo 1)',
+    'fifa plus': 'fifa+ portugues',
+    'fifa+': 'fifa+ portugues',
+    'malhacao fast': 'malhacao',
+    'sony one - emocoes': 'sony one emocoes',
+    'tv turma da monica': 'turma da monica',
+    'd.p.a fast': 'dpa',
+    'nick classico': 'nickelodeon classico',
+    'nick junior club': 'nick jr. club',
+    'nickelodeon bob esponja calca quadrada': 'bob esponja calca quadrada',
+    'pluto tv masterchef': 'masterchef',
+    'masterchef brasil': 'masterchef',
+    'moviesphere': 'moviesphere brazil',
+    'runtime tv e filmes': 'runtime',
+    'flow tv': 'tv flow',
+    'pod pah': 'podpah',
+    'canal l!ke': 'canal like+',
+    'canal like': 'canal like+',
+    'sato +': 'sato+',
+    'z nation brazil': 'z nation',
+    'ubisoft tv brasil': 'ubisoft tv',
+    'boruto next generation': 'boruto: naruto next generations',
+    'pluto tv moraguinhos': 'moranguinho',
+    'caras+': 'caras tv',
+    'sabor and arte 2': 'sabor & arte',
     'disney plus 1': 'disney+ 01',
     'disney plus 2': 'disney+ 02',
     'paramount plus 1': 'paramount+ (jogo 1)',
@@ -116,7 +152,7 @@ def clean_field(value: str) -> str:
 
 def valid_stream_url(url: str) -> bool:
     u = clean_field(url)
-    if not u:
+    if not u or re.search(r'\s', u):
         return False
     try:
         p = urlparse(u)
@@ -237,10 +273,39 @@ def parse_saimo_format(text: str, origin: str, selected: dict[str, str], candida
     flush_source()
 
 
+def clean_display_title(raw_name: str) -> str:
+    s = re.sub(r'^\d{2,4}\s+', '', str(raw_name or '').strip())
+    s = re.sub(r'\s*\([^)]*(?:br|brazil|brasil|substituto|h265|lg|pluto|tcl|movieark)[^)]*\)', '', s, flags=re.I)
+    s = re.sub(r'\s+(?:via|substituto)\s+.*$', '', s, flags=re.I)
+    s = re.sub(r'\s+(?:alt|h265)\s*$', '', s, flags=re.I)
+    return re.sub(r'\s+', ' ', s).strip() or str(raw_name or '').strip()
+
+
+def infer_pt_group(title: str, fallback: str) -> str:
+    if fallback and fallback != 'Canais':
+        return fallback
+    n = normalize(title)
+    if re.search(r'\b(news|noticia|jornal|cnn|cnbc|jovem pan|bm&c|euronews|metropoles|oeste tv|veja|new brasil|bandnews|bloomberg)\b', n):
+        return 'Notícias'
+    if re.search(r'\b(sport|esport|futebol|ufc|mma|pfl|sft|glory|kickboxing|tennis|fuel tv|red bull|fifa|caze|goat|desimpedidos|acelerados|racer|gptv|woohoo)\b', n):
+        return 'Esportes'
+    if re.search(r'\b(cine|filme|cinema|filmelier|adrenalina|runtime|xumo|cindie|moviesphere|dark matter|cinespanto)\b', n):
+        return 'Filmes'
+    if re.search(r'\b(anime|naruto|boruto|one piece|death note|hunter x hunter|pokemon|tokusato|sato\+|dragon ball)\b', n):
+        return 'Animes'
+    if re.search(r'\b(nick|bob esponja|monica|dpa|sonic|padrinhos|tartarugas|kids|junior|infantil|moranguinho)\b', n):
+        return 'Infantil'
+    if re.search(r'\b(serie|chosen|malhacao|z nation|heartland|rookie blue|filmrise|romcom|k-drama|clube do terror|walking dead|chris|shark tank|emocoes)\b', n):
+        return 'Séries'
+    return 'Entretenimento'
+
+
 def resolve_selected_key(raw_name: str, selected: dict[str, str], compact_selected: dict[str, str]) -> str | None:
     if FOREIGN_SKIP_RE.search(raw_name or ''):
         return None
     cleaned = re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', str(raw_name or ''))
+    cleaned = re.sub(r'^\d{2,4}\s+', '', cleaned.strip())
+    cleaned = re.sub(r'\s+(?:via|substituto)\s+.*$', '', cleaned, flags=re.I)
     norm = normalize(cleaned)
     if not norm:
         return None
@@ -249,8 +314,8 @@ def resolve_selected_key(raw_name: str, selected: dict[str, str], compact_select
         return direct
     variants = [norm]
     stripped = norm
-    for _ in range(3):
-        next_s = re.sub(r'\s+(?:fhd|uhd|hd|sd|4k|br|brazil|brasil|latin america brazil|latin america|1080p|720p|576p|480p|24h)$', '', stripped).strip()
+    for _ in range(4):
+        next_s = re.sub(r'\s+(?:fhd|uhd|hd|sd|4k|br|brazil|brasil|latin america brazil|latin america|1080p|720p|576p|480p|24h|alt|h265|fast|em portugues|portuguese)$', '', stripped).strip()
         if not next_s or next_s == stripped:
             break
         stripped = next_s
@@ -297,10 +362,15 @@ def parse_m3u_format(text: str, origin: str, selected: dict[str, str], compact_s
             elif opt.lower().startswith('http-user-agent='):
                 pending_ua = opt.split('=', 1)[1].strip()
         elif not line.startswith('#'):
-            if pending_title and valid_stream_url(line):
+            line = line.replace(' ', '%20')
+            if pending_title and valid_stream_url(line) and not re.search(r'\bh265\b', pending_title, re.I):
                 ck = resolve_selected_key(pending_title, selected, compact_selected)
                 if ck:
-                    meta = channel_meta.setdefault(ck, {'title': pending_title, 'group': pending_group, 'logo': pending_logo})
+                    disp_title = clean_display_title(pending_title)
+                    disp_group = infer_pt_group(disp_title, pending_group)
+                    meta = channel_meta.setdefault(ck, {'title': disp_title, 'group': disp_group, 'logo': pending_logo})
+                    if (not meta['group'] or meta['group'] == 'Canais') and disp_group:
+                        meta['group'] = disp_group
                     if not meta['logo'] and pending_logo:
                         meta['logo'] = pending_logo
                     candidates[ck].append({
@@ -793,6 +863,41 @@ def source_hash(src: dict) -> str:
     return hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
 
+def load_previous_active_blocks() -> dict[str, dict]:
+    path = ROOT / 'canais-ativos.txt'
+    if not path.is_file():
+        return {}
+    blocks: dict[str, dict] = {}
+    cur = None
+    cur_src = None
+    for raw in path.read_text(encoding='utf-8', errors='replace').splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#') or ':' not in line:
+            continue
+        k, v = line.split(':', 1)
+        k = k.strip().lower()
+        v = v.strip()
+        if k == 'canal':
+            if cur and cur.get('sources'):
+                blocks[cur['ck']] = cur
+            ck = 'channel:' + normalize(v)
+            cur = {'ck': ck, 'title': v, 'group': 'Canais', 'logo': '', 'sources': []}
+            cur_src = None
+        elif cur is not None:
+            if k == 'categoria':
+                cur['group'] = v
+            elif k == 'logo':
+                cur['logo'] = v
+            elif k == 'fonte':
+                cur_src = {'url': v, 'qualidade': '', 'nome': '', 'referer': '', 'agente': ''}
+                cur['sources'].append(cur_src)
+            elif cur_src is not None and k in ('qualidade', 'nome', 'referer', 'agente'):
+                cur_src[k] = v
+    if cur and cur.get('sources'):
+        blocks[cur['ck']] = cur
+    return blocks
+
+
 def load_health() -> dict[str, dict]:
     path = ROOT / 'canais-saude.json'
     if not path.is_file():
@@ -834,17 +939,24 @@ def main() -> None:
     if extra_path.is_file():
         parse_saimo_format(extra_path.read_text(encoding='utf-8'), 'extra', selected, candidates, channel_meta)
 
+    previous_blocks = load_previous_active_blocks()
+    saimo_failed = False
     for label, fetcher, parser_fn in [
         ('saimo', lambda: fetch_text(SAIMO_URL, 12.0), lambda body, org, sel, cand, meta: parse_saimo_format(body, org, sel, cand, meta)),
         ('iptv-org-br', lambda: fetch_text(IPTV_ORG_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('iptv-org-por', lambda: fetch_text(IPTV_ORG_POR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('free-tv', lambda: fetch_text(FREE_TV_BR_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('pluto-br', lambda: fetch_text(PLUTO_TV_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('iptv-org-pluto-br', lambda: fetch_text(IPTV_ORG_PLUTO_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('lg-br', lambda: fetch_text(LG_CHANNELS_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('samsung-br', lambda: fetch_text(SAMSUNG_TV_PLUS_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
     ]:
         try:
             body = fetcher()
             parser_fn(body, label, selected, candidates, channel_meta)
         except Exception as exc:
+            if label == 'saimo':
+                saimo_failed = True
             print(f'Aviso: falha ao carregar {label}: {exc}')
 
     unique_candidates: list[dict] = []
@@ -871,7 +983,10 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = [pool.submit(verify_source, src, capture_visual) for src in unique_candidates]
         for fut in as_completed(futures):
-            out = fut.result()
+            try:
+                out = fut.result()
+            except Exception:
+                continue
             src = out['src']
             sh = source_hash(src)
             rec = health.setdefault(sh, {'ok': 0, 'fail': 0, 'last_ok': ''})
@@ -972,6 +1087,12 @@ def main() -> None:
         '# Format: channel:<norm>\\tSHA-256(URL + LF + Referer + LF + User-Agent)',
     ]
 
+    preserved_count = 0
+    if saimo_failed:
+        for pck, pblock in previous_blocks.items():
+            if pck in selected and pck not in channel_meta:
+                channel_meta[pck] = {'title': pblock['title'], 'group': pblock['group'], 'logo': pblock['logo']}
+
     total_approved_sources = 0
     for ck in sorted(channel_meta):
         meta = channel_meta[ck]
@@ -988,6 +1109,9 @@ def main() -> None:
         elif geo_candidates.get(ck):
             geo_sorted = sorted(geo_candidates[ck], key=lambda s: -uptime_score(pruned_health.get(source_hash(s))))
             chosen = geo_sorted[:2]
+        elif saimo_failed and ck in previous_blocks:
+            chosen = previous_blocks[ck]['sources']
+            preserved_count += 1
         else:
             continue
 
@@ -1024,7 +1148,7 @@ def main() -> None:
         f'visual_checked={visual_checked} visual_cached={visual_cached} visual_rejected={visual_rejected}'
         if capture_visual else 'visual_qa=skipped'
     )
-    print(f'canais_aprovados={approved_channels} fontes_aprovadas={total_approved_sources} geo_fallbacks={sum(1 for ck in channel_meta if not verified_by_channel.get(ck) and geo_candidates.get(ck))} total_testadas={len(unique_candidates)} {visual_summary}')
+    print(f'canais_aprovados={approved_channels} preservados_saimo={preserved_count} fontes_aprovadas={total_approved_sources} geo_fallbacks={sum(1 for ck in channel_meta if not verified_by_channel.get(ck) and geo_candidates.get(ck))} total_testadas={len(unique_candidates)} {visual_summary}')
 
 
 if __name__ == '__main__':

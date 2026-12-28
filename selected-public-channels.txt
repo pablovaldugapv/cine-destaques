@@ -229,3 +229,68 @@ channel:ufc
 channel:times brasil cnbc
 channel:euronews portugues
 channel:bm&c news
+channel:n sports
+channel:desimpedidos
+channel:xsports
+channel:pfl mma
+channel:sft combat
+channel:glory kickboxing
+channel:tennis tv
+channel:fuel tv
+channel:red bull tv
+channel:acelerados
+channel:racer brasil
+channel:gptv
+channel:sony one cinema
+channel:filmelier tv
+channel:adrenalina pura tv
+channel:runtime comedia
+channel:runtime crime
+channel:runtime romance
+channel:runtime familia
+channel:xumo filmes gratis
+channel:cinespanto
+channel:cindie tv
+channel:dark matter tv brazil
+channel:pluto tv filmes nacionais
+channel:pluto tv cine classicos
+channel:pluto tv cine familia
+channel:pluto tv cine romance
+channel:sony one emocoes
+channel:sony one shark tank brasil
+channel:the chosen
+channel:malhacao
+channel:z nation
+channel:heartland
+channel:rookie blue
+channel:filmrise series gratuitas
+channel:romcom k-drama
+channel:clube do terror
+channel:sato+
+channel:tokusato
+channel:hunter x hunter
+channel:pokemon
+channel:dpa
+channel:sonic
+channel:nickelodeon classico
+channel:nick jr. club
+channel:os padrinhos magicos
+channel:as tartarugas ninja
+channel:sbt news
+channel:veja mais
+channel:metropoles
+channel:oeste tv
+channel:new brasil
+channel:manual do mundo
+channel:podpah
+channel:tv flow
+channel:diatv
+channel:porta tv
+channel:fatos desconhecidos
+channel:adorocinema
+channel:canal like+
+channel:sabor & arte
+channel:receitas fast
+channel:tastemade
+channel:ubisoft tv
+channel:trace brasil
