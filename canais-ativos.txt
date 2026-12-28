@@ -1,6 +1,6 @@
-# CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS (2026-12-27)
-# 41 canais verificados (video+audio) de 114 candidatas.
-# QA visual (gemini-decision-2): verificadas=0 cache=47 rejeitadas=0
+# CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS (2026-12-28)
+# 42 canais verificados (video+audio) de 114 candidatas.
+# QA visual (gemini-decision-2): verificadas=48 cache=0 rejeitadas=1
 
 canal: Amazon Prime Video 02
 categoria: Esportes
@@ -58,6 +58,13 @@ canal: Canal Rural (720p)
 categoria: Outdoor
 logo: https://i.imgur.com/w9R9IIX.png
 fonte: http://186.219.52.187/canal_rural/index.m3u8
+qualidade: HD
+nome: iptv-org-br
+
+canal: Cartoon Network Latin America Brazil (720p)
+categoria: Animation;Kids
+logo: https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png
+fonte: https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/playlist.m3u8
 qualidade: HD
 nome: iptv-org-br
 
@@ -136,9 +143,6 @@ nome: iptv-org-br
 
 canal: GE TV
 categoria: Esportes
-fonte: https://amg00716-globo-amg00716c1-lg-br-9609.playouts.now.amagi.tv/playlist/amg00716-globo-gefast-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&ads.givn=[NONCE]
-qualidade: FHD · 1920x1080
-nome: Alternativa esportiva · teste 31/10/2026
 fonte: https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8
 qualidade: FHD · 1920x1080
 nome: Alternativa esportiva · teste 31/10/2026
