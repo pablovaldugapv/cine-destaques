@@ -28,6 +28,11 @@ PLUTO_TV_BR_URL = 'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-gener
 IPTV_ORG_PLUTO_BR_URL = 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br_pluto.m3u'
 LG_CHANNELS_BR_URL = 'https://www.apsattv.com/brlg.m3u'
 SAMSUNG_TV_PLUS_BR_URL = 'https://www.apsattv.com/ssungbra.m3u'
+BRITO_ESSENCIAIS_URL = 'https://raw.githubusercontent.com/brito219/iptv-brasil/main/essenciais.m3u'
+BRITO_BRASIL_URL = 'https://raw.githubusercontent.com/brito219/iptv-brasil/main/brasil.m3u'
+LEANDRO_ABERTA_URL = 'https://raw.githubusercontent.com/leandrodts/iptv-brasil-funcionando/main/canais-tv-aberta.m3u'
+LEANDRO_BRASIL_URL = 'https://raw.githubusercontent.com/leandrodts/iptv-brasil-funcionando/main/canais-brasil.m3u'
+PEIXOTO_BRASIL_URL = 'https://raw.githubusercontent.com/PeixotoSilvastm/iptv-brasil-peixoto/main/brasil.m3u'
 DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 REQUEST_TIMEOUT = 4.5
 FFPROBE_BIN = shutil.which('ffprobe')
@@ -129,6 +134,11 @@ ALIASES = {
     'pluto tv moraguinhos': 'moranguinho',
     'caras+': 'caras tv',
     'sabor and arte 2': 'sabor & arte',
+    'sbt nacional': 'sbt',
+    'tv fronteira': 'globo',
+    'tv clube': 'globo',
+    'rede tv! sd': 'redetv!',
+    'band rio de janeiro': 'band rj',
     'disney plus 1': 'disney+ 01',
     'disney plus 2': 'disney+ 02',
     'paramount plus 1': 'paramount+ (jogo 1)',
@@ -950,6 +960,11 @@ def main() -> None:
         ('iptv-org-pluto-br', lambda: fetch_text(IPTV_ORG_PLUTO_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('lg-br', lambda: fetch_text(LG_CHANNELS_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
         ('samsung-br', lambda: fetch_text(SAMSUNG_TV_PLUS_BR_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('brito-essenciais', lambda: fetch_text(BRITO_ESSENCIAIS_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('brito-brasil', lambda: fetch_text(BRITO_BRASIL_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('leandro-aberta', lambda: fetch_text(LEANDRO_ABERTA_URL, 12.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('leandro-brasil', lambda: fetch_text(LEANDRO_BRASIL_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
+        ('peixoto-brasil', lambda: fetch_text(PEIXOTO_BRASIL_URL, 15.0), lambda body, org, sel, cand, meta: parse_m3u_format(body, org, sel, compact_selected, cand, meta)),
     ]:
         try:
             body = fetcher()
