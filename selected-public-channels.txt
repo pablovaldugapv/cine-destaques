@@ -294,3 +294,12 @@ channel:receitas fast
 channel:tastemade
 channel:ubisoft tv
 channel:trace brasil
+
+# RPC TV regionais (adicionadas em 2026-12-29)
+channel:rpc cascavel
+channel:rpc londrina
+channel:rpc maringa
+channel:rpc ponta grossa
+channel:rpc foz do iguacu
+channel:rpc paranavai
+channel:rpc guarapuava
