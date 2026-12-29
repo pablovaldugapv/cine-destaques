@@ -27,6 +27,14 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin vod 2>/dev/null; then
+            old="$(git rev-parse origin/vod:vod-saimo.m3u 2>/dev/null || true)"
+            new="$(git hash-object vod-saimo.m3u)"
+            if [ -n "$old" ] && [ "$old" = "$new" ]; then
+              echo "Catálogo inalterado; nada para publicar."
+              exit 0
+            fi
+          fi
           cp vod-saimo.m3u /tmp/vod-saimo.m3u
           rm vod-saimo.m3u
           git checkout --orphan vod-release
