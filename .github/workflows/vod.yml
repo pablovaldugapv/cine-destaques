@@ -1,0 +1,37 @@
+name: Catálogo VOD Saimo
+
+on:
+  schedule:
+    - cron: '15 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vod-saimo
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gerar lista VOD
+        run: node build_vod_saimo.cjs vod-saimo.m3u
+      - name: Publicar branch vod
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp vod-saimo.m3u /tmp/vod-saimo.m3u
+          rm vod-saimo.m3u
+          git checkout --orphan vod-release
+          git rm -rf .
+          cp /tmp/vod-saimo.m3u vod-saimo.m3u
+          git add -f vod-saimo.m3u
+          git commit -m "Atualiza catálogo VOD Saimo"
+          git push --force origin HEAD:vod

@@ -5,3 +5,7 @@
 A lista é gerada automaticamente toda segunda e quinta pelo GitHub Actions (`.github/workflows/destaques.yml`), usando o segredo `TMDB_KEY` do repositório. Para gerar na hora: aba Actions → Destaques do TMDB → Run workflow.
 
 Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+
+## Catálogo VOD Saimo
+
+`vod-saimo.m3u` (branch `vod`) reúne filmes, séries e episódios do catálogo público no formato Saimo mantido em `aandradem/Central`. Para cada título com id TMDB é gerada a URL `https://saimo-tv.com.br/api/stream?...`; fontes diretas ficam apenas nos títulos sem id TMDB. O arquivo é gerado semanalmente por `build_vod_saimo.cjs` (workflow `vod.yml`). Para gerar na hora: `node build_vod_saimo.cjs vod-saimo.m3u`.
