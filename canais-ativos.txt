@@ -1,16 +1,16 @@
 # CINE TV AO VIVO — FONTES ATIVAS VERIFICADAS (2027-01-02)
-# 120 canais verificados (video+audio) de 345 candidatas.
-# QA visual (gemini-decision-2): verificadas=192 cache=0 rejeitadas=0
+# 116 canais verificados (video+audio) de 345 candidatas.
+# QA visual (gemini-decision-2): verificadas=77 cache=107 rejeitadas=0
 
 canal: Acelerados
 categoria: Esportes
 logo: http://img.platform.wurl.dev/channel/2380/lg/b94261/LG-Logo-PNG-100x100_v1.png
-fonte: https://b25a2627.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/TEctYnJfQWNlbGVyYWRvc19ITFM/master.m3u8
-qualidade: 720p
-nome: lg-br
 fonte: https://cc-zvni27dp2ukyu.akamaized.net/ogc/acel/acel.m3u8
 qualidade: 1080p
 nome: samsung-br
+fonte: https://b25a2627.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/TEctYnJfQWNlbGVyYWRvc19ITFM/master.m3u8
+qualidade: 720p
+nome: lg-br
 
 canal: AdoroCinema
 categoria: TV Brasileira
@@ -22,12 +22,12 @@ nome: pluto-br
 canal: Adrenalina Pura TV Brazil
 categoria: Movies
 logo: https://i.imgur.com/Pvid2iH.png
-fonte: https://amg00740-sofa-amg00740c7-tcl-us-7126.playouts.now.amagi.tv/playlist.m3u8
-qualidade: 1080p
-nome: samsung-br
 fonte: https://amg00740-sofa-amg00740c7-lg-br-7305.playouts.now.amagi.tv/playlist/amg00740-addigitalinternationalcorp-freezoneportuguese-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&fck=[FCK]&viewsize=[VIEWSIZE]&givn=[NONCE]&ads.givn=[NONCE]&ads.dmake=[DEVICE_MAKE]
 qualidade: 1080p
 nome: lg-br
+fonte: https://amg00740-sofa-amg00740c7-tcl-us-7126.playouts.now.amagi.tv/playlist.m3u8
+qualidade: 1080p
+nome: samsung-br
 fonte: https://jmp2.uk/plu-61b790b985706b00072cb797.m3u8
 qualidade: 720p
 nome: iptv-org-br
@@ -68,12 +68,12 @@ nome: lg-br
 canal: BandNews (720p)
 categoria: News
 logo: https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg
-fonte: https://pb-qdlphgd0nvd7v.akamaized.net/BandnewsFM.m3u8
-qualidade: 1080p
-nome: samsung-br
 fonte: https://amg29547-amg29547c2-amgplt0026.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg29547-amg29547c2-amgplt0026/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.dmake=[DEVICE_MAKE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.hoteltype=[HOTEL_TYPE]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]&channel_name=REPLACE_ME&coppa=0&network_name=REPLACE_ME
 qualidade: 1080p
 nome: lg-br
+fonte: https://pb-qdlphgd0nvd7v.akamaized.net/BandnewsFM.m3u8
+qualidade: 1080p
+nome: samsung-br
 
 canal: BAND SPORTS HD
 categoria: Esportes
@@ -81,13 +81,6 @@ logo: https://i.imgur.com/EuPvzJe.png
 fonte: http://170.83.49.66:8083/BANDSPORTSHD/index.m3u8
 qualidade: HD · 1280x720
 nome: Alternativa esportiva · teste 31/10/2026
-
-canal: BM&C News (720p)
-categoria: News
-logo: https://i.imgur.com/pOUY2Uz.png
-fonte: https://jmp2.uk/plu-666c9c60a7efd40008f552f0.m3u8
-qualidade: HD
-nome: iptv-org-br
 
 canal: Bob Esponja Calca Quadrada (720p)
 categoria: Kids
@@ -153,13 +146,6 @@ fonte: https://amg26188-amg26188c2-amgplt0026.playout.now3.amagi.tv/playlist/amg
 qualidade: 1080p
 nome: lg-br
 fonte: http://186.219.52.187/canal_rural/index.m3u8
-qualidade: HD
-nome: iptv-org-br
-
-canal: Cartoon Network Latin America Brazil (720p)
-categoria: Animation;Kids
-logo: https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png
-fonte: https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/playlist.m3u8
 qualidade: HD
 nome: iptv-org-br
 
@@ -372,12 +358,12 @@ nome: iptv-org-br
 canal: Filmelier TV
 categoria: Filmes
 logo: https://images.pluto.tv/channels/633dcebd80386500074a2461/colorLogoPNG.png
-fonte: https://dfr80qz435crc.cloudfront.net/ABCD/Amagi/Sofa_Digital/Filmelier_TV_BR/Filmelier_TV.m3u8
-qualidade: 1080p
-nome: samsung-br
 fonte: https://amg00740-sofa-amg00740c8-lg-br-7321.playouts.now.amagi.tv/playlist/amg00740-addigitalinternationalcorp-filmelierportuguese-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&givn=[NONCE]&ads.givn=[NONCE]&ads.dmake=[DEVICE_MAKE]
 qualidade: 1080p
 nome: lg-br
+fonte: https://dfr80qz435crc.cloudfront.net/ABCD/Amagi/Sofa_Digital/Filmelier_TV_BR/Filmelier_TV.m3u8
+qualidade: 1080p
+nome: samsung-br
 
 canal: FilmRise Séries Gratuitas
 categoria: Séries
@@ -428,13 +414,6 @@ categoria: TV Aberta
 fonte: https://live.lixe.net/hls/g3/RPC%20Curitiba%20HD%20TV/index.m3u8
 qualidade: HD · 1280x720
 nome: RPC TV · Curitiba · live.lixe HLS
-agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-fonte: http://governosptx.org:80/3llohwk4g9/kwf099q30o/1169008.m3u8
-qualidade: FHD · 1920x1080
-nome: RPC TV · Curitiba · verificada em 13/11/2026
-fonte: http://feliznatalxp.live:80/3llohwk4g9/kwf099q30o/1169010.ts
-qualidade: SD · 768x432
-nome: RPC TV · Curitiba · feliznatalxp TS
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 
 canal: Globo SP
@@ -544,12 +523,12 @@ nome: lg-br
 canal: Metropoles
 categoria: Notícias
 logo: https://d3bd0tgyk368z1.cloudfront.net/feeds/epg/metropoles/logoMetropoles400x200.png
-fonte: https://amg30834-amg30834c1-amgplt0026.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg30834-amg30834c1-amgplt0026/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.dmake=[DEVICE_MAKE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.hoteltype=[HOTEL_TYPE]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]&channel_name=REPLACE_ME&coppa=0&network_name=REPLACE_ME
-qualidade: 1080p
-nome: lg-br
 fonte: https://amg30834-amg30834c1-amgplt0026.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg30834-amg30834c1-amgplt0026/playlist.m3u8
 qualidade: 1080p
 nome: samsung-br
+fonte: https://amg30834-amg30834c1-amgplt0026.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg30834-amg30834c1-amgplt0026/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.dmake=[DEVICE_MAKE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.hoteltype=[HOTEL_TYPE]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]&channel_name=REPLACE_ME&coppa=0&network_name=REPLACE_ME
+qualidade: 1080p
+nome: lg-br
 
 canal: Moviesphere
 categoria: Filmes
@@ -808,16 +787,22 @@ nome: samsung-br
 fonte: https://stream.ads.ottera.tv/playlist.m3u8?network_id=17503&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNT]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]&app_store_url=[APP_STOREURL]&app_name=[APP_NAME]&custom_targeting=html5&custom_4=lg_channels_br&player_height=720&player_width=1280&content_dist_name=lg_channels&device_make=[DEVICE_MAKE]&device_model=[DEVICE_MODEL]&device_os=html5&consent=[GDPR_CONSENT]&gdpr=[GDPR]&gender=not_specified&yob=0&livestream=1&custom_param_0=[DEVICE_MODEL]&custom_param_1=tv&custom_param_2=[DEVICE_MAKE]&custom_param_3=[DEVICE_ID]&custom_param_4=lg_channels&custom_param_5=html5&fck=[FCK]&viewsize=[VIEWSIZE]&nonce=[NONCE]&keep_scte=1&preroll_duration=30&preroll=1
 qualidade: 720p
 nome: lg-br
+fonte: https://jmp2.uk/plu-6102e04e9ab1db0007a980a1.m3u8
+qualidade: HD
+nome: iptv-org-br
 
 canal: Red Bull TV BR (1080p)
 categoria: Outdoor;Sports
 logo: https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png
-fonte: https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
-qualidade: HD
-nome: iptv-org-br
 fonte: https://3f0d735c961943e3938c424c08ae5a1a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-LG_BR/1026/lgtv/hls/avc/playlist.m3u8
 qualidade: 1080p
 nome: lg-br
+fonte: https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
+qualidade: HD
+nome: iptv-org-br
+fonte: https://jmp2.uk/plu-67813f3162bf016db944c9ab.m3u8
+qualidade: 720p
+nome: pluto-br
 
 canal: Rede Brasil (1080p)
 categoria: General
@@ -872,17 +857,20 @@ nome: samsung-br
 fonte: https://amg00353-amg00353c42-amgplt0026.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00353-amg00353c42-amgplt0026/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.dmake=[DEVICE_MAKE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.hoteltype=[HOTEL_TYPE]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]&coppa=0
 qualidade: 1080p
 nome: lg-br
+fonte: https://jmp2.uk/plu-64ff2d8c6625510008c5a512.m3u8
+qualidade: 720p
+nome: pluto-br
 
 canal: RPC Cascavel
 categoria: TV Aberta
 logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/globo-br.png
-fonte: http://zzzip.lat:80/65689527/29278256/235291
-qualidade: HD · 1280x720
-nome: RPC Cascavel · zzzip FHD
-agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 fonte: http://zzzip.lat:80/65689527/29278256/235290
 qualidade: HD · 1280x720
 nome: RPC Cascavel · zzzip HD
+agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+fonte: http://zzzip.lat:80/65689527/29278256/235291
+qualidade: HD · 1280x720
+nome: RPC Cascavel · zzzip FHD
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 
 canal: RPC Foz do Iguaçu
@@ -908,13 +896,13 @@ agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, lik
 canal: RPC Londrina
 categoria: TV Aberta
 logo: https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/brazil/globo-br.png
-fonte: http://zzzip.lat:80/65689527/29278256/235302
-qualidade: HD · 1280x720
-nome: RPC Londrina · zzzip HD
-agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 fonte: http://zzzip.lat:80/65689527/29278256/235303
 qualidade: HD · 1280x720
 nome: RPC Londrina · zzzip FHD
+agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+fonte: http://zzzip.lat:80/65689527/29278256/235302
+qualidade: HD · 1280x720
+nome: RPC Londrina · zzzip HD
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 
 canal: RPC Maringá
@@ -932,10 +920,6 @@ fonte: http://zzzip.lat:80/65689527/29278256/235311
 qualidade: HD · 1280x720
 nome: RPC Paranavaí · zzzip FHD
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-fonte: http://feliznatalxp.live:80/3llohwk4g9/kwf099q30o/1169016.ts
-qualidade: HD · 1280x720
-nome: RPC Paranavaí · feliznatalxp HD TS
-agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 
 canal: RPC Ponta Grossa
 categoria: TV Aberta
@@ -947,10 +931,6 @@ agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, lik
 fonte: http://zzzip.lat:80/65689527/29278256/235315
 qualidade: HD · 1280x720
 nome: RPC Ponta Grossa · zzzip FHD
-agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
-fonte: http://feliznatalxp.live:80/3llohwk4g9/kwf099q30o/1169017.ts
-qualidade: FHD · 1920x1080
-nome: RPC Ponta Grossa · feliznatalxp FHD TS
 agente: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 
 canal: Runtime
@@ -1034,12 +1014,12 @@ nome: iptv-org-br
 canal: SBT News (720p)
 categoria: News
 logo: https://upload.wikimedia.org/wikipedia/commons/4/42/SBT_News_2025.svg
-fonte: https://dfr80qz435crc.cloudfront.net/QRST/Amagi/SBT/SBTNews_BR/SBTNews.m3u8
-qualidade: 1080p
-nome: samsung-br
 fonte: https://amg00527-amg00527c5-amgplt0026.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00527-amg00527c5-amgplt0026/playlist.m3u8?ads.devicemodel=[DEVICE_MODEL]&ads.gdprconsent=[GDPR_CONSENT]&ads.ua=[UA]&ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.devicemake=[DEVICE_MAKE]&ads.devicetype=[DEVICE_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ip=[IP]&ads.targetad=[TARGETAD_ALLOWED]&ads.usprivacy=[US_PRIVACY]&ads.appversion=[APP_VERSION]&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.gdpr=[GDPR]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.bundleid=[APP_BUNDLE]&coppa=0&ads.url=[URL]&ads.iu=[IU]&ads.idtype=[IDTYPE]&ads.lmt=[LMT]&ads.content_livestream=[CONTENT_LIVESTREAM]&ads.gpp=[GPP]&ads.channel_name=[CHANNEL_NAME]&ads.network_name=[NETWORK_NAME]&ads.gpp_sid=[GPP_SID]&ads.prodq=[PRODQ]&ads.inv_partner_domain=[INV_PARTNER_DOMAIN]&ads.schain=[SCHAIN]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&ads.givn=[NONCE]&ads.ic=[IC]
 qualidade: 1080p
 nome: lg-br
+fonte: https://dfr80qz435crc.cloudfront.net/QRST/Amagi/SBT/SBTNews_BR/SBTNews.m3u8
+qualidade: 1080p
+nome: samsung-br
 fonte: https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
 qualidade: HD
 nome: iptv-org-br
@@ -1053,9 +1033,6 @@ nome: samsung-br
 fonte: https://stream.ads.ottera.tv/playlist.m3u8?network_id=17008&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNT]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]&app_store_url=[APP_STOREURL]&app_name=[APP_NAME]&custom_targeting=html5&custom_4=lg_channels_br&player_height=720&player_width=1280&content_dist_name=lg_channels&device_make=[DEVICE_MAKE]&device_model=[DEVICE_MODEL]&device_os=html5&consent=[GDPR_CONSENT]&gdpr=[GDPR]&gender=not_specified&yob=0&livestream=1&custom_param_0=[DEVICE_MODEL]&custom_param_1=tv&custom_param_2=[DEVICE_MAKE]&custom_param_3=[DEVICE_ID]&custom_param_4=lg_channels&custom_param_5=html5&fck=[FCK]&viewsize=[VIEWSIZE]&nonce=[NONCE]&keep_scte=1
 qualidade: 720p
 nome: lg-br
-fonte: https://jmp2.uk/plu-6660b636cb3ea10008429c6a.m3u8
-qualidade: 720p
-nome: pluto-br
 
 canal: Smithsonian Channel Pluto TV
 categoria: Documentary
@@ -1100,18 +1077,15 @@ nome: lg-br
 canal: Sony One Shark Tank Brasil
 categoria: Reality
 logo: https://images.pluto.tv/channels/6647c0b91050b60008390de4/colorLogoPNG_1772461335237.png
-fonte: https://dbf2e4c1e33d49d7b1a2feb7efb03070.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG-br_SonyOneSharkTankBrasil/playlist.m3u8
-qualidade: 720p
-nome: lg-br
 fonte: https://f9387554367349db8374885adb2d48cf.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/Samsung-br_SharkTank/playlist.m3u8
 qualidade: 720p
 nome: samsung-br
+fonte: https://dbf2e4c1e33d49d7b1a2feb7efb03070.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG-br_SonyOneSharkTankBrasil/playlist.m3u8
+qualidade: 720p
+nome: lg-br
 fonte: https://spt-sonyonesharktankbrasil-1-br.samsung.wurl.tv/playlist.m3u8
 qualidade: 720p
 nome: samsung-br
-fonte: https://jmp2.uk/plu-6647c0b91050b60008390de4.m3u8
-qualidade: 720p
-nome: pluto-br
 
 canal: SporTV
 categoria: Esportes
@@ -1150,9 +1124,6 @@ nome: samsung-br
 fonte: https://amg00047-tastemade-amg00047c5-lg-br-7985.playouts.now.amagi.tv/playlist/amg00047-tastemadefast-tastemadeportuguesept16intl-lgbr/playlist.m3u8?ads.deviceid=[DEVICE_ID]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.lat=[LMT]&ads.donotsell=[DNS]&ads.ua=[UA]&ads.ip=[IP]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.country=[COUNTRY]&ads.usprivacy=[US_PRIVACY]&ads.appstoreurl=[APP_STOREURL]&ads.bundleid=[APP_BUNDLE]&ads.appname=[APP_NAME]&ads.appversion=[APP_VERSION]&ads.devicetype=[DEVICE_TYPE]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.targetad=[TARGETAD_ALLOWED]&ads.fck=[FCK]&ads.viewsize=[VIEWSIZE]&ads.givn=[NONCE]
 qualidade: 1080p
 nome: lg-br
-fonte: https://jmp2.uk/plu-5fd1419a3b4f4b000773ba85.m3u8
-qualidade: HD
-nome: iptv-org-br
 
 canal: Telecine Action (1080p)
 categoria: Movies
@@ -1322,6 +1293,13 @@ fonte: http://186.219.52.187/tv_brasil/index.m3u8
 qualidade: HD
 nome: iptv-org-br
 
+canal: TV Cultura (720p)
+categoria: Undefined
+logo: https://i.ibb.co/nm0jXMM/cultura-3x.png
+fonte: https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
+qualidade: 540p
+nome: free-tv
+
 canal: TV Evangelizar (720p)
 categoria: Religious
 logo: https://i.imgur.com/IrYR7Kp.png
@@ -1400,7 +1378,7 @@ nome: lg-br
 
 canal: UFC
 categoria: Esportes
-logo: https://images.pluto.tv/channels/69a20556814d27f4ae630a92/colorLogoPNG_1793732505762.png
+logo: https://images.pluto.tv/channels/69a20556814d27f4ae630a92/colorLogoPNG_1798844919797.png
 fonte: https://pb-drwvokx73qpxg.akamaized.net/playlist.m3u8
 qualidade: 1080p
 nome: samsung-br
